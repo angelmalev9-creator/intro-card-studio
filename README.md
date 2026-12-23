@@ -2,7 +2,7 @@
 
 Дигитална визитка за минута: https://angelmalev9-creator.github.io/intro-card-studio/
 
-Чист HTML, CSS и JavaScript, без build стъпка и без сървър. GitHub Pages публикува `main` директно.
+Чист HTML, CSS и JavaScript, без build стъпка и без сървър. Всеки push към `main` се публикува сам в GitHub Pages (`.github/workflows/pages.yml`).
 
 ## Къде е какво
 

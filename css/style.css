@@ -153,7 +153,10 @@ fieldset{margin-top:20px}.picks{display:grid;grid-template-columns:repeat(3,1fr)
 #showqr{width:100%;max-width:none;height:100%;height:100dvh;max-height:none;border:0;padding:24px;background:var(--ground);color:var(--gk);text-align:center}#showqr[open]{display:grid;align-content:center;justify-items:center;gap:22px}#showqr .x{position:absolute;right:14px;top:14px}#showqr strong{font:850 clamp(48px,11vw,100px)/.86 var(--big);text-transform:uppercase}#sq-code{width:min(86vw,62dvh);border-radius:20px;overflow:hidden}#showqr p{font-size:20px;font-weight:650}
 .note{border:0;border-radius:20px;padding:36px;max-width:min(560px,calc(100% - 32px))}.note h2{font-size:48px;margin-bottom:16px}.note .x{position:absolute;right:14px;top:14px}
 #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:var(--k);color:#fff;border-radius:12px;padding:14px 22px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:50;max-width:calc(100% - 32px)}#toast.on{opacity:1;transform:translate(-50%,0)}
-.nojs{padding:40px;text-align:center}
+/* Appears by itself after five seconds, with no script involved, unless the page script has started. */
+#boot{position:fixed;inset:auto 0 0;z-index:60;background:var(--k);color:#fff;padding:18px var(--gut);display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;visibility:hidden;animation:boot 1ms 5s forwards!important}#boot p{flex:1 1 420px}#boot small{opacity:.8}
+@keyframes boot{to{visibility:visible}}
+.ready #boot{display:none}.is-card:not(.ready) #site{visibility:hidden}
 
 #profile{min-height:100dvh;background:var(--ground);color:var(--gk);padding:14px 20px 36px;display:flex;flex-direction:column;align-items:center;text-align:center}
 #profile>.lang{align-self:flex-end}#p-card{width:min(100%,470px);margin:10px 0 36px}#profile h1{font-size:clamp(56px,15vw,92px);line-height:.84;overflow-wrap:anywhere}#p-role{font-size:20px;margin:12px 0 24px}
@@ -161,6 +164,8 @@ fieldset{margin-top:20px}.picks{display:grid;grid-template-columns:repeat(3,1fr)
 #p-links{width:min(100%,470px);margin-top:12px;display:grid;gap:8px}#p-links a{display:flex;justify-content:space-between;align-items:center;gap:18px;background:#fff;color:var(--k);min-height:58px;padding:10px 20px;border-radius:12px;text-decoration:none}#p-links span{overflow-wrap:anywhere;text-align:right;color:var(--dim)}
 .p-brand{margin-top:auto;padding-top:40px;display:flex;align-items:baseline;gap:14px;font-weight:700}.p-brand .logo{font-size:28px}
 
+/* On wide, low windows the height decides, so the name fields and the button stay on the first screen. */
+@media(min-width:901px){h1{font-size:clamp(64px,min(8.7vw,14.2svh),164px)}.stage{width:min(100%,78svh);padding:min(42%,32svh) 0 min(7%,5svh);justify-self:center}.hero{padding-top:min(3vw,3.4svh)}.lead{margin-block:min(2.2vw,2.6svh)}}
 @media(max-width:900px){
  .top nav{display:none}.top .lang{margin-left:auto}.top{gap:10px}
  .hero,.race,.race-head,.styles-head,.plans,.faq{grid-template-columns:minmax(0,1fr)}

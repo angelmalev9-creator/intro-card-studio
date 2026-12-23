@@ -18,24 +18,22 @@ function store() { try { localStorage.setItem("intro-card", JSON.stringify(card)
 const clean = c => { const o = { ...c }; FIELDS.forEach(f => o[f] = o[f].trim()); return o; };
 let toastTimer;
 function toast(msg) { const el = $("#toast"); el.textContent = msg; el.classList.add("on"); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("on"), 3000); }
-function setGround(theme) { document.documentElement.dataset.theme = theme; $("meta[name=theme-color]").content = GROUND[theme]; }
+function setGround(theme) { document.documentElement.dataset.theme = theme; $("meta[name=theme-color]")?.setAttribute("content", GROUND[theme]); }
 
 /* ---------- landing ---------- */
-const sample = () => ({ ...EMPTY, name: t("ph").name, role: t("ph").role, company: t("ph").company, phone: t("ph").phone, email: t("ph").email, website: t("ph").website });
 // What the landing cards show: the visitor's own details as soon as there is a name.
 const shown = theme => ({ ...(card.name.trim() ? clean(card) : { ...sample(), role: card.role.trim() || t("ph").role }), theme, accent: "" });
 
 function paintHero() {
   const c = shown(landing);
-  // Fewer details here keep the code coarse enough to scan straight off a screen.
-  $("#hero-card").innerHTML = cardHtml(c, { qr: qrSvg(vcard({ ...EMPTY, name: c.name, phone: c.phone, email: c.email })) });
+  $("#hero-card").innerHTML = heroHtml(c);
   $("#ph-face").textContent = initials(c.name);
   $("#ph-name").textContent = c.name;
   $("#ph-role").textContent = c.role;
   $$("#hero-swatches button").forEach(b => b.setAttribute("aria-pressed", b.dataset.theme === landing));
 }
 function paintWall() {
-  $("#wall").innerHTML = THEMES.map(th => `<button type="button" class="tile g-${th}" data-pick="${th}">${cardHtml(shown(th), { tag: "span" })}<span class="tile-name"><b>${THEME_NAMES[th]}</b><span>${t("styleSay")[th]}</span></span><span class="tile-go">${t("useStyle")}</span></button>`).join("");
+  $("#wall").innerHTML = wallHtml(shown);
 }
 let wallTimer;
 function paintLanding() { paintHero(); clearTimeout(wallTimer); wallTimer = setTimeout(paintWall, 150); }
@@ -52,21 +50,19 @@ function applyLanguage() {
   $$("[data-h]").forEach(el => el.innerHTML = t(el.dataset.h));
   $$("[data-p]").forEach(el => el.placeholder = t(el.dataset.p));
   $$("[data-a]").forEach(el => el.setAttribute("aria-label", t(el.dataset.a)));
-  $$("[data-list]").forEach(el => el.innerHTML = t(el.dataset.list).map(x => `<li>${esc(x)}</li>`).join(""));
+  $$("[data-list]").forEach(el => el.innerHTML = listHtml(el.dataset.list));
   $$("[data-lang]").forEach(el => { el.textContent = lang === "bg" ? "EN" : "БГ"; el.setAttribute("aria-label", t("otherLang")); });
-  $("#vs").innerHTML = `<div role="row" class="vs-top"><span role="columnheader"></span><b role="columnheader">${t("oldWay")}</b><b role="columnheader">${t("newWay")}</b></div>` +
-    t("vs").map(([when, old, now]) => `<div role="row"><h3 role="rowheader">${when}</h3><p role="cell" class="was" data-l="${t("oldWay")}"><span>${old}</span></p><p role="cell" class="now" data-l="${t("newWay")}">${now}</p></div>`).join("");
-  $("#faq").innerHTML = t("faq").map(([q, a]) => `<details name="faq"><summary>${q}</summary><p>${a}</p></details>`).join("");
-  $("#hero-swatches").innerHTML = THEMES.map(th => `<button type="button" class="sw-${th}" data-theme="${th}"><i></i>${THEME_NAMES[th]}</button>`).join("");
+  $("#vs").innerHTML = versusHtml();
+  $("#faq").innerHTML = faqHtml();
+  $("#hero-swatches").innerHTML = swatchesHtml(landing);
   $$("[data-demo-qr]").forEach(el => el.innerHTML = qrSvg(vcard(sample())));
-  $("#race-card").innerHTML = cardHtml({ ...EMPTY, name: t("pName"), role: t("pRole"), theme: "blue" }, { qr: qrSvg(vcard(RACE())) });
+  $("#race-card").innerHTML = raceHtml();
   resetRace(); paintHero(); paintWall();
   if ($("#editor").open) paintEditor();
   if (received) paintProfile();
 }
 
 /* ---------- old way against new way ---------- */
-const RACE = () => ({ ...EMPTY, name: t("pName"), role: t("pRole"), phone: "0888 555 014", email: "k.petrov@example.com" });
 const race = { old: 0, neu: 0, oldFrom: 0, newFrom: 0, step: 0, quit: false, tick: 0 };
 const squash = s => s.toLowerCase().replace(/\s+/g, " ").trim();
 const checks = {
@@ -327,3 +323,4 @@ if (matchMedia("(hover:hover)").matches && !calm.matches) {
 $("#q-name").value = card.name; $("#q-role").value = card.role;
 setGround(landing); applyLanguage();
 if (brokenLink) toast(t("badLink"));
+document.documentElement.classList.add("ready");

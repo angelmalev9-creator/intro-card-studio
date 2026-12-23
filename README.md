@@ -2,7 +2,7 @@
 
 Дигитална визитка за минута: https://angelmalev9-creator.github.io/intro-card-studio/
 
-Чист HTML, CSS и JavaScript, без build стъпка и без сървър. Всеки push към `main` се публикува сам в GitHub Pages (`.github/workflows/pages.yml`).
+Чист HTML, CSS и JavaScript, без външни библиотеки и без сървър. Всеки push към `main` се публикува сам в GitHub Pages (`.github/workflows/pages.yml`).
 
 ## Къде е какво
 
@@ -11,9 +11,11 @@
 | `index.html` | Скелетът на страницата |
 | `js/i18n.js` | Всички текстове на български и английски |
 | `js/card.js` | Данните на визитката, линкът за споделяне, QR кодът, `.vcf` файлът, рисуването на картата |
+| `js/render.js` | Частите на страницата, които се виждат и без скрипт |
 | `js/app.js` | Страницата, редакторът, споделянето, изгледът за получателя |
 | `css/card.css` | Шестте дизайна |
 | `css/style.css` | Всичко останало |
+| `tools/build.mjs` | Събира текстовете, стиловете и скрипта в един файл: `dist/index.html` |
 
 ## Как работи споделянето
 
@@ -22,7 +24,8 @@
 ## Локално
 
 ```
-python3 -m http.server 8000
+node tools/build.mjs
+python3 -m http.server 8000 -d dist
 ```
 
 Първият commit пази оригиналния сайт от ChatGPT Sites.

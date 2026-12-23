@@ -1,0 +1,63 @@
+// Builds dist/: one HTML file with its text, styles and script inside, plus the fonts.
+// The text is written into the page here, so it shows even when a visitor's browser blocks the script.
+import { readFileSync, mkdirSync, writeFileSync, cpSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import vm from "node:vm";
+
+process.chdir(fileURLToPath(new URL("..", import.meta.url)));
+const text = f => readFileSync(f, "utf8");
+const FILES = ["vendor/qrcode.js", "js/i18n.js", "js/card.js", "js/render.js"];
+
+const page = vm.createContext({ navigator: { language: "bg" }, TextEncoder, TextDecoder, URL, btoa, atob });
+vm.runInContext(FILES.map(text).join("\n"), page);
+const run = code => vm.runInContext(code, page);
+const say = key => {
+  const v = run(`t(${JSON.stringify(key)})`);
+  if (typeof v !== "string") throw Error("No text for " + key);
+  return v;
+};
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+
+let html = text("index.html");
+const fill = (what, re, fn) => {
+  let n = 0;
+  html = html.replace(re, (...m) => (n++, fn(...m)));
+  if (!n) throw Error("Nothing to fill for " + what);
+};
+fill("data-t", /(<(\w+)\b[^>]*\bdata-t="(\w+)"[^>]*>)<\/\2>/g, (_, open, tag, key) => `${open}${esc(say(key))}</${tag}>`);
+fill("data-h", /(<(\w+)\b[^>]*\bdata-h="(\w+)"[^>]*>)<\/\2>/g, (_, open, tag, key) => `${open}${say(key)}</${tag}>`);
+fill("data-list", /(<ul\b[^>]*\bdata-list="(\w+)"[^>]*>)<\/ul>/g, (_, open, key) => `${open}${run(`listHtml("${key}")`)}</ul>`);
+fill("data-p", /\bdata-p="(\w+)"/g, (m, key) => `${m} placeholder="${esc(say(key))}"`);
+fill("data-a", /\bdata-a="(\w+)"/g, (m, key) => `${m} aria-label="${esc(say(key))}"`);
+fill("data-lang", /(<button\b[^>]*\bdata-lang>)<\/button>/g, (_, open) => `${open}EN</button>`);
+fill("data-demo-qr", /(<span class="qr" data-demo-qr>)<\/span>/g, (_, open) => `${open}${run("qrSvg(vcard(sample()))")}</span>`);
+
+const slots = {
+  "hero-card": "heroHtml({ ...sample(), theme: 'orbit' })",
+  "ph-face": "initials(sample().name)",
+  "ph-name": "esc(sample().name)",
+  "ph-role": "esc(sample().role)",
+  "hero-swatches": "swatchesHtml('orbit')",
+  "race-card": "raceHtml()",
+  "wall": "wallHtml(theme => ({ ...sample(), theme }))",
+  "vs": "versusHtml()",
+  "faq": "faqHtml()",
+  "old-msg": "t('oldStart')",
+  "new-msg": "t('newStart')",
+  "new-btn": "t('scanBtn')"
+};
+for (const id in slots) fill("#" + id, new RegExp(`(<(\\w+)\\b[^>]*\\bid="${id}"[^>]*>)</\\2>`), (_, open, tag) => `${open}${run(slots[id])}</${tag}>`);
+
+const css = ["css/style.css", "css/card.css"].map(text).join("\n").replaceAll("../fonts/", "./fonts/");
+fill("styles", /(<link rel="stylesheet"[^>]*>\s*)+/, () => `<style>\n${css}</style>\n`);
+fill("scripts", /(<script src="[^>]*><\/script>\s*)+/, () => "");
+// One function scope for all files: nothing a browser extension defines can clash with our names.
+const js = [...FILES, "js/app.js"].map(text).join("\n");
+if (/<\/script/i.test(js)) throw Error("A closing script tag inside the script");
+fill("body", "</body>", () => `<script>(() => {\n${js}\n})();</script>\n</body>`);
+
+mkdirSync("dist", { recursive: true });
+writeFileSync("dist/index.html", html);
+cpSync("fonts", "dist/fonts", { recursive: true });
+cpSync("favicon.svg", "dist/favicon.svg");
+console.log("dist/index.html", Math.round(html.length / 1024) + " KB");

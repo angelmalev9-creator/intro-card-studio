@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf7f0"><meta name="description" content="Your digital business card, made in moments. Share your contact details with one scan.">
+<title>intro. — Make a better first impression.</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./studio.css">
+<script src="./qrcode.js" defer></script><script src="./qrcode_UTF8.js" defer></script><script src="./app.js" defer></script>
+</head>
+<body>
+<header class="header"><div class="nav wrap"><a class="brand" href="#" aria-label="intro home"><span class="brandmark"><i></i><i></i><i></i></span>intro<span>.</span></a><nav class="navlinks" aria-label="Main navigation"><a href="#how" data-t="howNav">How it works</a><a href="#designs" data-t="designNav">Designs</a><a href="#pricing" data-t="pricingNav">Pricing</a></nav><div class="navend"><button class="lang" id="lang" aria-label="Switch language">EN <span>⌄</span></button><button class="btn small primary start" data-t="create">Create my card</button></div></div></header>
+<main id="landing">
+<section class="hero wrap">
+<div class="hero-copy"><div class="eyebrow"><span class="mini-mark">✳</span> <span data-t="eyebrow">Your digital business card</span></div>
+<h1 data-t-html="headline">A little card.<br><em>A lasting<br>impression.</em></h1>
+<p class="hero-desc" data-t="heroDesc">Create a beautiful digital business card in moments. Share it with one scan, remember every introduction.</p>
+<div class="hero-actions"><button class="btn primary big start" data-t="create">Create my card</button><button class="btn secondary big" id="show-examples" data-t="viewDesigns">Explore designs</button></div>
+<div class="micro"><span class="check">✓</span> <span data-t="noCard">No payment to get started</span></div>
+<div class="hero-wallet"><span data-t="worksWith">Made for your phone</span><strong>Apple Wallet</strong><strong><span class="gmark">G</span> Google Wallet</strong></div>
+</div>
+<div class="hero-visual" aria-label="Animated digital business card preview">
+<div class="studio-orbit orbit-a"></div><div class="studio-orbit orbit-b"></div><div class="studio-ray"></div>
+<div class="studio-label"><span>intro. studio</span><span class="studio-line"></span><span data-t="exampleLabel">Card preview</span></div>
+<div class="hero-deck"><div class="deck-back" id="deck-back"></div><div class="deck-main" id="deck-main"></div></div>
+<div class="hero-handset"><div class="handset-screen">
+<div class="handset-status"><b>9:41</b><div class="handset-island"></div><span>•••</span></div>
+<div class="handset-wallet"><span>intro.</span><span class="handset-more">•••</span></div>
+<div class="handset-card" id="hero-phone-card"></div>
+<div class="handset-person"><div class="person-monogram">S</div><div><b>Sofia Bennett</b><small>Creative Director</small></div></div>
+<div class="handset-actions"><span class="handset-save" data-t="saveContact">Save contact</span></div>
+<div class="handset-contact"><span>✉</span><span>in</span><span>↗</span></div><div class="handset-bar"></div>
+</div></div>
+<div class="scan-token"><span class="scan-emblem"><i></i><i></i><i></i><i></i><span>✓</span></span><div><strong data-t="oneScan">One scan</strong><small data-t="connected">Connected.</small></div></div>
+<div class="studio-controls"><span data-t="changeStyle">Explore a style</span><div id="hero-themes" role="group" aria-label="Preview design"></div></div>
+</div></section>
+<section class="benefits wrap"><div><span class="benefit-icon">✳</span><div><b data-t="benefit1">Made for you</b><small data-t="benefit1Desc">A design that feels like you.</small></div></div><div><span class="benefit-icon">⌗</span><div><b data-t="benefit2">One quick scan</b><small data-t="benefit2Desc">No app needed to receive it.</small></div></div><div><span class="benefit-icon">▤</span><div><b data-t="benefit3">Always on your phone</b><small data-t="benefit3Desc">Apple & Google Wallet planned.</small></div></div></section>
+<section class="section wrap" id="how"><div class="section-lead"><div class="eyebrow" data-t="howNav">How it works</div><h2 data-t="howTitle">Your card. In three simple steps.</h2><p data-t="howDesc">No design experience. No complicated setup.</p></div><div class="steps"><article><div class="step-visual step-one"><div class="mini-form"><label data-t="yourName">Your name</label><div>Sofia Bennett <span>✓</span></div><label data-t="profession">Profession</label><div>Creative Director <span>✓</span></div><label data-t="website">Website</label><div>studion8.com <span>✓</span></div></div></div><div class="step-body"><h3 data-t="step1Title">Tell us about yourself.</h3><p data-t="step1Desc">Just your name, role and contact details.</p></div></article><article><div class="step-visual step-two"><div class="mini-card mc1"><span>SB.</span><b>Sofia Bennett</b><small>Creative Director</small></div><div class="mini-card mc2"><span>✳</span><b>Sofia Bennett</b><small>Creative Director</small></div><div class="mini-card mc3"><span>S.</span><b>Sofia Bennett</b><small>Creative Director</small><i>✓</i></div></div><div class="step-body"><h3 data-t="step2Title">Find your design.</h3><p data-t="step2Desc">Choose the look that feels most like you.</p></div></article><article><div class="step-visual step-three"><div class="mini-wallet"><div class="wallet-stack w1"></div><div class="wallet-stack w2"></div><div class="wallet-stack w3"><strong>intro.</strong><span>SB.</span><div class="qr hero-qr"></div></div></div><div class="wallet-pill"><span>✓</span> <span data-t="inYourPocket">In your pocket</span></div></div><div class="step-body"><h3 data-t="step3Title">Share in seconds.</h3><p data-t="step3Desc">Use your QR code or personal link.</p></div></article></div></section>
+<section class="section design-section" id="designs"><div class="wrap"><div class="section-lead"><div class="eyebrow" data-t="designNav">Designs</div><h2 data-t="designTitle">Different looks. Same great introduction.</h2><p data-t="designDesc">A little personality goes a long way. Pick the style that fits you.</p></div><div class="design-grid" id="design-grid"></div><div class="center"><button class="btn primary big start" data-t="create">Create my card</button></div></div></section>
+<section class="section wrap" id="pricing"><div class="section-lead"><div class="eyebrow" data-t="pricingNav">Pricing</div><h2 data-t="priceTitle">A small price. A lasting impression.</h2><p data-t="priceDesc">Try your design first. Decide if you want to make it yours.</p></div><div class="pricing-grid"><article class="plan"><h3 data-t="free">Free</h3><div class="price">€0</div><p data-t="freeDesc">A simple way to say hello.</p><ul><li data-t="free1">Standard digital card</li><li data-t="free2">QR code and shareable link</li><li data-t="free3">Downloadable contact file</li></ul><button class="btn secondary start" data-t="startFree">Start free</button></article><article class="plan premium"><div class="plan-head"><h3>Premium</h3><span data-t="oneTime">ONE-TIME PAYMENT</span></div><div class="price">€9.99</div><p data-t="premiumDesc">A card made uniquely yours.</p><ul><li data-t="prem1">Premium personalized styles</li><li data-t="prem2">Your logo and choice of colors</li><li data-t="prem3">No intro. branding</li><li data-t="prem4">Wallet export (planned)</li></ul><button class="btn primary start" data-t="createPremium">Design my premium card</button></article></div><p class="pricing-note" data-t="pricingNote">Preview version. No real payments are taken yet.</p></section>
+<section class="final-cta wrap"><div><h2 data-t="ctaTitle">Make your next hello count.</h2><p data-t="ctaDesc">Create your card before your next meeting.</p></div><button class="btn white big start" data-t="create">Create my card</button></section>
+</main>
+<footer class="wrap footer"><a class="brand" href="#"><span class="brandmark"><i></i><i></i><i></i></span>intro<span>.</span></a><span data-t="footer">Designed for better introductions.</span><button class="text-btn" id="privacy-open" data-t="privacy">Privacy</button></footer>
+<dialog id="builder" class="builder"><div class="builder-header"><a class="brand" href="#" id="builder-home"><span class="brandmark"><i></i><i></i><i></i></span>intro<span>.</span></a><div class="progress"><div id="progress-fill"></div></div><span id="step-label">1 / 3</span><button class="icon-btn" id="close-builder" aria-label="Close">✕</button></div><div class="builder-body"><div class="builder-form" id="builder-content"></div><aside class="builder-preview"><div class="preview-top"><span class="preview-dot"></span><span data-t="livePreview">LIVE PREVIEW</span></div><div id="live-card"></div><p data-t="previewHint">This is how your digital card could look.</p></aside></div></dialog>
+<dialog id="privacy-dialog" class="privacy-dialog"><button class="icon-btn" id="privacy-close" aria-label="Close">✕</button><h2 data-t="privacy">Privacy</h2><p data-t="privacyText">This preview keeps your card in the current browser session. When you generate a share link, your selected contact details are encoded in its URL. Only include information you want to share. No payments are collected.</p></dialog>
+<main id="profile-view" hidden><div class="profile-page"><div id="profile-card"></div><div id="profile-info"></div><button class="btn primary big" id="download-contact" data-t="saveContact">Save contact</button><div class="profile-actions" id="profile-actions"></div><a class="profile-brand" href="./">Made with intro.</a></div></main>
+<div class="toast" id="toast" role="status" hidden></div>
+</body></html>

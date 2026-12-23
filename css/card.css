@@ -1,0 +1,44 @@
+/* The card. Every size is in cqw, so one card works from a thumbnail to a full screen. */
+.card{--ink:#14110f;--ac:#ff5f38;--on:#14110f;container-type:inline-size;position:relative;display:block;width:100%;aspect-ratio:1.7;border-radius:4.2% / 7.1%;overflow:hidden;background:#fff;color:var(--ink);text-align:left;font-family:var(--text);font-weight:600;line-height:1.25;isolation:isolate}
+.card>*{position:absolute;font-style:normal}
+.card .art{inset:0;z-index:-1}
+.card .mark{left:5.5cqw;top:5cqw;height:8.6cqw;min-width:8.6cqw;display:grid;place-items:center start;font:800 5.6cqw/1 var(--big);letter-spacing:.02em}
+.card .mark img{height:9.6cqw;max-width:26cqw;object-fit:contain;border-radius:1cqw}
+.card .co{right:5.5cqw;top:6.6cqw;max-width:52cqw;font-size:3.3cqw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .who{left:5.5cqw;bottom:5.4cqw;width:66cqw}
+.card strong{display:block;font:850 var(--fs)/.84 var(--big);letter-spacing:-.012em}
+.card em{display:block;font-style:normal;font-size:3.7cqw;margin-top:2.2cqw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .info{right:5.5cqw;top:12cqw;text-align:right;font-size:2.7cqw;font-weight:500;display:grid;gap:.3cqw;justify-items:end}
+.card .qr{right:5cqw;bottom:5cqw;width:21cqw;border-radius:1.6cqw;overflow:hidden;background:#fff}
+.qr svg{display:block;width:100%}
+
+.t-orbit .art::before{content:"";position:absolute;width:58cqw;aspect-ratio:1;border-radius:50%;right:-15cqw;bottom:-22cqw;background:var(--ac)}
+.t-orbit strong{text-transform:uppercase}
+
+.t-night{background:#141414;--ac:#e7e3da;color:#f4f2ec}
+.t-night .art{background:repeating-radial-gradient(circle at 104% 118%,transparent 0 2.3cqw,#2b2b2a 2.3cqw 2.55cqw)}
+.t-night strong{font:560 var(--fs)/1 var(--text);letter-spacing:-.02em;color:var(--ac)}
+.t-night .mark{place-items:center;border:.35cqw solid var(--ac);border-radius:50%;color:var(--ac);font-size:3.9cqw}
+.t-night .mark:has(img){border:0;border-radius:0}
+.t-night em,.t-night .info,.t-night .co{color:#bdb9b0}
+
+.t-blue{--ac:#1f3dff;--on:#fff;background:var(--ac);color:var(--on)}
+.t-blue strong{text-transform:uppercase;letter-spacing:-.02em}
+.t-blue .art{background:linear-gradient(105deg,transparent 62%,#ffffff24 62.2%)}
+
+.t-paper{--ac:#a40f3a;background:#fffdf8;color:var(--ac)}
+.t-paper .art{inset:2.6cqw;border:.5cqw solid var(--ac);border-radius:2.4cqw;box-shadow:inset 0 0 0 .7cqw #fffdf8,inset 0 0 0 .9cqw var(--ac)}
+.t-paper strong{font:italic 640 var(--fs)/.98 var(--serif);letter-spacing:-.02em}
+.t-paper .who{left:7.5cqw;bottom:8cqw;width:62cqw}.t-paper .mark{left:7.5cqw;top:6.6cqw;font:italic 700 5.4cqw/1 var(--serif)}
+.t-paper .co{right:7.5cqw;top:8cqw}.t-paper .info{right:7.5cqw;top:13cqw}.t-paper .qr{right:7.2cqw;bottom:7.2cqw;width:19cqw}
+.t-paper em,.t-paper .info,.t-paper .co{color:#4a1522}
+
+.t-mint{--ac:#1d6b45;background:#def07f;color:#0c3325}
+.t-mint .art::before,.t-mint .art::after{content:"";position:absolute;background:var(--ac);border-radius:0 100% 0 100%}
+.t-mint .art::before{width:44cqw;height:44cqw;right:-6cqw;bottom:-9cqw}
+.t-mint .art::after{width:21cqw;height:21cqw;right:33cqw;top:-7cqw;opacity:.28}
+
+.t-minimal{background:#fff}
+.t-minimal .art{border-top:1.6cqw solid #14110f}
+.t-minimal strong{font:700 var(--fs)/1 var(--text);letter-spacing:-.035em}
+.t-minimal em,.t-minimal .info,.t-minimal .co{color:#5b5752}

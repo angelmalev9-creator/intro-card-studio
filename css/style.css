@@ -158,13 +158,15 @@ fieldset{margin-top:20px}.picks-head{font-size:15px;color:var(--dim);font-weight
 .switch{display:flex;align-items:center;gap:12px;min-height:44px;margin-top:20px;font-weight:650;cursor:pointer}.switch input{width:24px;height:24px;accent-color:var(--k);margin:0}.keep{align-items:flex-start;margin-top:8px;font-weight:500}.keep input{flex:none}
 .clear{margin-top:6px}.sure{display:flex;flex-wrap:wrap;gap:0 20px;align-items:center;margin-top:6px}
 .dock{position:sticky;bottom:0;background:#fff;padding:14px 0 max(18px,env(safe-area-inset-bottom));margin-top:14px;box-shadow:0 -14px 14px #fff}.dock .btn{width:100%}
-.qr-box{width:min(100%,290px);margin:0 auto 18px;border:3px solid var(--k);border-radius:18px;overflow:hidden}.qr-box svg,#sq-code svg{display:block;width:100%}.qr-box p{padding:24px}
+.qr-box{width:min(100%,290px);margin:0 auto 18px;border:3px solid var(--k);border-radius:18px;overflow:hidden}.qr-box img,#sq-code img{display:block;width:100%}.qr-box p{padding:24px}
 .modes{display:grid;grid-template-columns:1fr 1fr;background:#ececea;border-radius:12px;padding:4px}.modes button{min-height:46px;border-radius:9px;font-weight:700}.modes [aria-pressed=true]{background:var(--k);color:#fff}
 #mode-note{margin:10px 0 18px}.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.acts .big{grid-column:1/-1}.manual{display:block;margin-top:14px;font-weight:650}.ed-panel>.fine{margin-top:14px}
 .share-end{display:flex;flex-wrap:wrap;gap:4px 26px;padding:14px 0 32px}
 #showqr{width:100%;max-width:none;height:100%;height:100dvh;max-height:none;border:0;padding:24px;background:var(--ground);color:var(--gk);text-align:center}#showqr[open]{display:grid;align-content:center;justify-items:center;gap:22px}#showqr .x{position:absolute;right:14px;top:14px}#showqr strong{font:850 clamp(48px,11vw,100px)/.86 var(--big);text-transform:uppercase}#sq-code{width:min(86vw,62dvh);border-radius:20px;overflow:hidden}#showqr p{font-size:20px;font-weight:650}
 .note{border:0;border-radius:20px;padding:36px;max-width:min(560px,calc(100% - 32px))}.note h2{font-size:48px;margin-bottom:16px}.note .x{position:absolute;right:14px;top:14px}
 #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:var(--k);color:#fff;border-radius:12px;padding:14px 22px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:50;max-width:calc(100% - 32px)}#toast.on{opacity:1;transform:translate(-50%,0)}
+#ask{position:fixed;inset:auto 0 0;z-index:40;background:var(--k);color:#fff;padding:14px var(--gut) max(14px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px;align-items:center}#ask[hidden]{display:none}#ask p{flex:1 1 420px}#ask .link{min-height:0;color:inherit}#ask .btn{flex:0 1 150px}.note .switch{margin-top:18px}
+@media(max-width:600px){#ask p{flex-basis:100%}#ask .btn{flex:1}}
 /* Appears by itself after five seconds, with no script involved, unless the page script has started. */
 #boot{position:fixed;inset:auto 0 0;z-index:60;background:var(--k);color:#fff;padding:18px var(--gut);display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;visibility:hidden;animation:boot 1ms 5s forwards!important}#boot p{flex:1 1 420px}#boot small{opacity:.8}
 @keyframes boot{to{visibility:visible}}

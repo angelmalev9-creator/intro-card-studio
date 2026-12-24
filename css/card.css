@@ -12,7 +12,7 @@
 /* Phone, email and two websites take the height of three lines, and start at the top when there is no company. */
 .card.four .info{font-size:2.6cqw;line-height:1.15;gap:0;margin-top:-.8cqw}.card.four .co:empty~.info{margin-top:-5.4cqw}
 .card .qr{right:5cqw;bottom:5cqw;width:21cqw;border-radius:1.6cqw;overflow:hidden;background:#fff}
-.qr svg{display:block;width:100%}
+.qr img{display:block;width:100%}
 
 .t-orbit .art::before{content:"";position:absolute;width:58cqw;aspect-ratio:1;border-radius:50%;right:-15cqw;bottom:-22cqw;background:var(--ac)}
 .four.t-orbit .art::before{bottom:-24cqw}

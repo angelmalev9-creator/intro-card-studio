@@ -56,7 +56,7 @@ const css = ["css/style.css", "css/card.css", "css/motion.css"].map(text).join("
 fill("styles", /(<link rel="stylesheet"[^>]*>\s*)+/, () => `<style>\n${css}</style>\n`);
 fill("scripts", /(<script src="[^>]*><\/script>\s*)+/, () => "");
 // One function scope for all files: nothing a browser extension defines can clash with our names.
-const js = [...FILES, "js/wallet.js", "js/premium.js", "js/contacts.js", "js/app.js"].map(text).join("\n");
+const js = [...FILES, "js/wallet.js", "js/premium.js", "js/contacts.js", "js/clarity.js", "js/app.js"].map(text).join("\n");
 if (/<\/script/i.test(js)) throw Error("A closing script tag inside the script");
 fill("body", "</body>", () => `<script>(() => {\n${js}\n})();</script>\n</body>`);
 

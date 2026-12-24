@@ -132,7 +132,7 @@ ${navigator.share ? `<button type="button" class="btn line" data-do="copy">${t("
 ${walletKinds().length ? `<div class="acts wallet">${walletHtml()}</div><p class="fine">${t("walletNote")}</p>` : ""}
 <label class="manual" id="manual" hidden><span>${t("copyFail")}</span><input id="manual-link" readonly></label>
 ${outgoing().logo ? `<p class="fine">${t("logoNote")}</p>` : ""}
-<div class="share-end"><a class="link" id="open-as" target="_blank" rel="noopener">${t("open")}</a><button type="button" class="link" id="back">${t("back")}</button></div>`;
+<div class="share-end"><a class="link" id="open-as" data-clarity-mask="true" target="_blank" rel="noopener">${t("open")}</a><button type="button" class="link" id="back">${t("back")}</button></div>`;
 }
 function paintCode() {
   const c = outgoing(), svg = qrSvg(qrMode === "link" ? shareUrl(c) : vcard(c));
@@ -225,7 +225,7 @@ function walletId() {
   } catch { return ""; }
 }
 const toWallet = (kind, c, id) => addToWallet(kind, c, id).catch(() => toast(t("errWallet")));
-function download(name, blob) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+function download(name, blob) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
 
 function drawQr(x, q, left, top, size) {
   const n = q.getModuleCount() + 8, cell = Math.floor(size / n), pad = Math.floor((size - cell * (n - 8)) / 2);
@@ -298,7 +298,11 @@ document.addEventListener("click", e => {
   if (e.target.closest("[data-lang]")) { lang = lang === "bg" ? "en" : "bg"; try { localStorage.setItem("intro-language", lang); } catch {} applyLanguage(); if (sharing && $("#editor").open) paintCode(); }
 });
 $("#editor").addEventListener("close", () => { document.body.classList.remove("locked"); landing = card.theme; setGround(landing); $("#q-name").value = card.name; $("#q-role").value = card.role; paintHero(); paintWall(); });
-$("#privacy-open").addEventListener("click", () => $("#privacy").showModal());
+document.addEventListener("click", e => {
+  if (e.target.closest("[data-privacy]")) $("#privacy").showModal();
+  const answer = e.target.closest("[data-clarity]"); if (answer) answerClarity(answer.dataset.clarity === "yes");
+});
+$("#clarity-on").addEventListener("change", e => answerClarity(e.target.checked));
 document.addEventListener("click", e => { if (e.target.closest("[data-terms]")) $("#terms").showModal(); });
 $$("#showqr,#privacy,#terms").forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
 addEventListener("hashchange", () => { if (/^#(c|card)=/.test(location.hash) || received) location.reload(); });
@@ -313,6 +317,7 @@ refreshMotion = startMotion($("#how"), calm.matches);
 new IntersectionObserver((seen, watch) => { if (seen.some(x => x.isIntersecting)) { $("#try").classList.add("run"); watch.disconnect(); } }, { threshold: .4 }).observe($("#cmp-keys"));
 $("#q-name").value = card.name; $("#q-role").value = card.role;
 setGround(landing); applyLanguage();
+paintClarity(); startClarity();
 if (brokenLink) toast(t("badLink"));
 // Back from Stripe: the address holds the id of the purchase.
 const bought = new URLSearchParams(location.search).get("paid");
@@ -320,6 +325,7 @@ if (bought && SHOP.buy) (async () => {
   const said = bought === paidId ? "ok" : await confirmPurchase({ session: bought });
   if (said !== "ok") { openEditor(); showOffer(); $(".more").open = true; $("#of-say").textContent = t({ none: "ofNone", many: "ofMany" }[said] || "ofErr"); return; }
   history.replaceState(null, "", location.pathname);
+  paintClarity(); startClarity();
   openEditor(); if (card.name.trim()) showShare();
   toast(t("ofThanks"));
 })();

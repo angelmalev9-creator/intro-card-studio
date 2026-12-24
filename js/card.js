@@ -115,7 +115,9 @@ function qrSvg(text) {
     d += `M${c} ${r}h${w}v1h-${w}z`;
     c += w;
   }
-  return `<svg viewBox="-3 -3 ${n + 6} ${n + 6}" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" d="M-3-3h${n + 6}v${n + 6}h-${n + 6}z"/><path fill="#14110f" d="${d}"/></svg>`;
+  // A picture and not live SVG: Clarity records the shapes of an SVG, and this one spells out the contact.
+  const code = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 ${n + 6} ${n + 6}" shape-rendering="crispEdges"><path fill="#fff" d="M-3-3h${n + 6}v${n + 6}h-${n + 6}z"/><path fill="#14110f" d="${d}"/></svg>`;
+  return `<img class="code" data-clarity-mask="true" alt="" src="data:image/svg+xml,${encodeURIComponent(code)}">`;
 }
 
 /* ---------- card ---------- */
@@ -189,7 +191,7 @@ function cardHtml(c, { qr = "", empty = {}, tag = "div" } = {}) {
   const accent = isHex(c.accent) ? `--ac:${c.accent};--on:${inkOn(c.accent)};` : "";
   const contact = [c.phone, c.email, ...new Set(sites(c).map(webHost))].filter(Boolean);
   const mark = isLogo(c.logo) ? `<img src="${esc(c.logo)}" alt="">` : esc(initials(name));
-  return `<${tag} class="card t-${c.theme}${contact.length > 3 ? " four" : ""}" style="${accent}--fs:${nameSize(lines, ...NAME_FIT[c.theme])}cqw">
+  return `<${tag} data-clarity-mask="true" class="card t-${c.theme}${contact.length > 3 ? " four" : ""}" style="${accent}--fs:${nameSize(lines, ...NAME_FIT[c.theme])}cqw">
 <i class="art" aria-hidden="true">${c.theme === "echo" ? echoRows(name) : ART[c.theme] || ""}</i><b class="mark">${mark}</b><span class="co">${esc(c.company)}</span>
 <span class="who"><strong>${lines.map(esc).join("<br>")}</strong><em>${esc(role)}</em></span>
 <span class="info">${contact.map(x => `<span>${esc(x)}</span>`).join("")}</span>${qr ? `<span class="qr">${qr}</span>` : ""}</${tag}>`;

@@ -27,7 +27,7 @@
 .mo-glass{position:relative;height:100%;border-radius:13cqw;overflow:hidden;background:#14110f;color:#14110f;font-weight:650;line-height:1.2}
 .mo-glass>*{position:absolute;inset:0}
 .mo-glass .mo-island{inset:3cqw auto auto 50%;width:27cqw;height:7.5cqw;margin-left:-13.5cqw;border-radius:9cqw;background:#14110f;z-index:9}
-.mo-qr{background:#fff;border-radius:5cqw;overflow:hidden}.mo-qr svg{display:block;width:100%}
+.mo-qr{background:#fff;border-radius:5cqw;overflow:hidden}.mo-qr img{display:block;width:100%}
 .mo-tap{position:absolute;width:19cqw;height:19cqw;margin:-9.5cqw;border-radius:50%;background:#14110f59;border:1cqw solid #fff;opacity:0;z-index:8}
 @keyframes mo-tap{0%{opacity:0;transform:scale(2)}35%{opacity:1;transform:scale(1)}55%{opacity:1;transform:scale(.72)}100%{opacity:0;transform:scale(1.35)}}
 

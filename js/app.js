@@ -31,12 +31,21 @@ function paintHero() {
   $("#ph-name").textContent = c.name;
   $("#ph-role").textContent = c.role;
   $$("#hero-swatches button").forEach(b => b.setAttribute("aria-pressed", b.dataset.theme === landing));
+  paintCompare();
 }
 function paintWall() {
   $("#wall").innerHTML = wallHtml(shown);
 }
 let wallTimer;
-function paintLanding() { paintHero(); clearTimeout(wallTimer); wallTimer = setTimeout(paintWall, 150); }
+function paintLanding(now) { paintHero(); clearTimeout(wallTimer); if (now) paintWall(); else wallTimer = setTimeout(paintWall, 150); }
+function paintCompare() {
+  const c = cmpCard({ ...clean(card), theme: landing, accent: "" });
+  $("#n-old").textContent = typedCount(c);
+  $("#cmp-paper").innerHTML = paperHtml(c);
+  $("#cmp-keys").innerHTML = keysHtml(c);
+  $("#cmp-card").innerHTML = cardHtml(c, { qr: qrSvg(vcard(c)) });
+  $("#cmp-sheet").innerHTML = sheetHtml(c);
+}
 
 function pickLanding(theme) {
   landing = card.theme = theme; card.accent = ""; store(); setGround(theme); paintHero();
@@ -56,73 +65,10 @@ function applyLanguage() {
   $("#faq").innerHTML = faqHtml();
   $("#hero-swatches").innerHTML = swatchesHtml(landing);
   $$("[data-demo-qr]").forEach(el => el.innerHTML = qrSvg(vcard(sample())));
-  $("#race-card").innerHTML = raceHtml();
-  resetRace(); paintHero(); paintWall();
+  paintLanding(true);
   if ($("#editor").open) paintEditor();
   if (received) paintProfile();
 }
-
-/* ---------- old way against new way ---------- */
-const race = { old: 0, neu: 0, oldFrom: 0, newFrom: 0, step: 0, quit: false, tick: 0 };
-const squash = s => s.toLowerCase().replace(/\s+/g, " ").trim();
-const checks = {
-  "#o-name": v => squash(v) === squash(t("pName")),
-  "#o-phone": v => v.replace(/\D/g, "").replace(/^(00)?359/, "0") === "0888555014",
-  "#o-email": v => squash(v) === "k.petrov@example.com"
-};
-function resetRace() {
-  Object.assign(race, { old: 0, neu: 0, oldFrom: 0, newFrom: 0, step: 0, quit: false });
-  clearInterval(race.tick); race.tick = 0;
-  for (const id in checks) { const el = $(id); el.value = ""; el.disabled = false; el.classList.remove("ok"); }
-  $("#t-old").textContent = $("#t-new").textContent = "0.0";
-  $("#old-msg").textContent = t("oldStart"); $("#new-msg").textContent = t("newStart");
-  $("#give-up").hidden = false; $("#sheet").hidden = true; $("#verdict").hidden = true;
-  $("#new-btn").disabled = false; $("#new-btn").textContent = t("scanBtn"); $("#scan").className = "scan";
-}
-function runClock() {
-  race.tick ||= setInterval(() => {
-    const now = performance.now();
-    if (race.oldFrom && !race.old && !race.quit) $("#t-old").textContent = ((now - race.oldFrom) / 1000).toFixed(1);
-    if (race.newFrom && !race.neu) $("#t-new").textContent = ((now - race.newFrom) / 1000).toFixed(1);
-  }, 100);
-}
-function endOld(quit) {
-  if (race.old || race.quit) return;
-  race.quit = quit;
-  if (!quit) { race.old = Math.max(.1, (performance.now() - race.oldFrom) / 1000); $("#t-old").textContent = race.old.toFixed(1); }
-  for (const id in checks) $(id).disabled = true;
-  $("#old-msg").textContent = t(quit ? "oldQuit" : "oldDone"); $("#give-up").hidden = true;
-  verdict();
-  if (!race.neu) $("#new-btn").focus({ preventScroll: true });
-}
-function verdict() {
-  if (!race.neu || !(race.old || race.quit)) return;
-  clearInterval(race.tick); race.tick = 0;
-  $("#v-text").textContent = race.quit ? t("vQuit")(race.neu.toFixed(1)) : t("vBoth")(race.old.toFixed(1), race.neu.toFixed(1));
-  const most = Math.max(race.old, race.neu);
-  $("#verdict .bars").hidden = race.quit;
-  $("#b-old").style.width = race.old / most * 100 + "%"; $("#b-new").style.width = Math.max(1, race.neu / most * 100) + "%";
-  $("#verdict").hidden = false;
-  $("#verdict").scrollIntoView({ block: "nearest", behavior: calm.matches ? "auto" : "smooth" });
-}
-$("#old-form").addEventListener("input", e => {
-  if (!race.oldFrom) { race.oldFrom = performance.now(); runClock(); }
-  e.target.classList.toggle("ok", checks["#" + e.target.id](e.target.value));
-  if (Object.entries(checks).every(([id, ok]) => ok($(id).value))) endOld(false);
-});
-$("#old-form").addEventListener("submit", e => e.preventDefault());
-$("#give-up").addEventListener("click", () => endOld(true));
-$("#new-btn").addEventListener("click", () => {
-  if (race.step === 0) {
-    race.step = 1; race.newFrom = performance.now(); runClock();
-    $("#scan").classList.add("hit"); $("#sheet").hidden = false; $("#new-btn").textContent = t("saveBtn");
-  } else if (race.step === 1) {
-    race.step = 2; race.neu = Math.max(.1, (performance.now() - race.newFrom) / 1000);
-    $("#t-new").textContent = race.neu.toFixed(1); $("#new-msg").textContent = t("newDone");
-    $("#scan").classList.add("kept"); $("#new-btn").disabled = true; verdict();
-  }
-});
-$("#again").addEventListener("click", () => { resetRace(); $("#try").scrollIntoView(); });
 
 /* ---------- editor ---------- */
 const TYPES = { email: ["email", "email"], phone: ["tel", "tel"], website: ["url", "url"], name: ["text", "name"], role: ["text", "organization-title"], company: ["text", "organization"], linkedin: ["text", "off"], instagram: ["text", "off"] };
@@ -320,6 +266,8 @@ if (matchMedia("(hover:hover)").matches && !calm.matches) {
   stage.addEventListener("pointermove", e => { const r = stage.getBoundingClientRect(); tilt.style.setProperty("--rx", ((e.clientY - r.top) / r.height - .5) * -12 + "deg"); tilt.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * 16 + "deg"); });
   stage.addEventListener("pointerleave", () => { tilt.style.setProperty("--rx", "0deg"); tilt.style.setProperty("--ry", "0deg"); });
 }
+// The keys are pressed one by one when the comparison comes into view.
+new IntersectionObserver((seen, watch) => { if (seen.some(x => x.isIntersecting)) { $("#try").classList.add("run"); watch.disconnect(); } }, { threshold: .4 }).observe($("#cmp-keys"));
 $("#q-name").value = card.name; $("#q-role").value = card.role;
 setGround(landing); applyLanguage();
 if (brokenLink) toast(t("badLink"));

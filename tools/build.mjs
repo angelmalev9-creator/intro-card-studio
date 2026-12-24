@@ -26,7 +26,7 @@ const fill = (what, re, fn) => {
 };
 fill("data-t", /(<(\w+)\b[^>]*\bdata-t="(\w+)"[^>]*>)<\/\2>/g, (_, open, tag, key) => `${open}${esc(say(key))}</${tag}>`);
 fill("data-h", /(<(\w+)\b[^>]*\bdata-h="(\w+)"[^>]*>)<\/\2>/g, (_, open, tag, key) => `${open}${say(key)}</${tag}>`);
-fill("data-list", /(<ul\b[^>]*\bdata-list="(\w+)"[^>]*>)<\/ul>/g, (_, open, key) => `${open}${run(`listHtml("${key}")`)}</ul>`);
+fill("data-list", /(<([uo]l)\b[^>]*\bdata-list="(\w+)"[^>]*>)<\/\2>/g, (_, open, tag, key) => `${open}${run(`listHtml("${key}")`)}</${tag}>`);
 fill("data-p", /\bdata-p="(\w+)"/g, (m, key) => `${m} placeholder="${esc(say(key))}"`);
 fill("data-a", /\bdata-a="(\w+)"/g, (m, key) => `${m} aria-label="${esc(say(key))}"`);
 fill("data-lang", /(<button\b[^>]*\bdata-lang>)<\/button>/g, (_, open) => `${open}EN</button>`);
@@ -38,13 +38,14 @@ const slots = {
   "ph-name": "esc(sample().name)",
   "ph-role": "esc(sample().role)",
   "hero-swatches": "swatchesHtml('orbit')",
-  "race-card": "raceHtml()",
+  "n-old": "String(typedCount(sample()))",
+  "cmp-paper": "paperHtml(sample())",
+  "cmp-keys": "keysHtml(sample())",
+  "cmp-card": "cardHtml({ ...sample(), theme: 'orbit' }, { qr: qrSvg(vcard(sample())) })",
+  "cmp-sheet": "sheetHtml(sample())",
   "wall": "wallHtml(theme => ({ ...sample(), theme }))",
   "vs": "versusHtml()",
-  "faq": "faqHtml()",
-  "old-msg": "t('oldStart')",
-  "new-msg": "t('newStart')",
-  "new-btn": "t('scanBtn')"
+  "faq": "faqHtml()"
 };
 for (const id in slots) fill("#" + id, new RegExp(`(<(\\w+)\\b[^>]*\\bid="${id}"[^>]*>)</\\2>`), (_, open, tag) => `${open}${run(slots[id])}</${tag}>`);
 

@@ -68,31 +68,21 @@
   <div class="swatches" role="group" id="hero-swatches"></div>
 </section>
 
-<section class="race" id="try">
-  <div class="race-head"><h2 data-t="raceTitle"></h2><p data-t="raceLead"></p></div>
-  <div class="lane old">
-    <header><h3 data-t="oldWay"></h3><output id="t-old">0.0</output></header>
-    <div class="paper"><b data-t="pName"></b><span data-t="pRole"></span><span>0888 555 014</span><span>k.petrov@example.com</span></div>
-    <form id="old-form" autocomplete="off" novalidate>
-      <label><span data-t="fName"></span><input id="o-name" autocomplete="off" autocapitalize="words" spellcheck="false"></label>
-      <label><span data-t="fPhone"></span><input id="o-phone" inputmode="tel" autocomplete="off"></label>
-      <label><span data-t="fEmail"></span><input id="o-email" inputmode="email" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
-    </form>
-    <p class="lane-msg" id="old-msg" role="status"></p>
-    <button class="link" type="button" id="give-up" data-t="giveUp"></button>
+<section class="cmp" id="try">
+  <div class="cmp-head"><h2 data-t="cmpTitle"></h2><p data-t="cmpLead"></p></div>
+  <div class="num old"><h3 data-t="vsOld"></h3><strong id="n-old"></strong><b data-t="unit"></b><p data-t="numOld"></p></div>
+  <div class="num new"><h3 data-t="vsNew"></h3><strong>0</strong><b data-t="unit"></b><p data-t="numNew"></p></div>
+  <div class="how old">
+    <h3 data-t="howOld"></h3>
+    <div class="paper" id="cmp-paper" aria-hidden="true"></div>
+    <div class="keys" id="cmp-keys" aria-hidden="true"></div>
+    <ol data-list="stepsOld"></ol>
   </div>
-  <div class="lane new">
-    <header><h3 data-t="newWay"></h3><output id="t-new">0.0</output></header>
-    <div class="scan" id="scan"><div id="race-card"></div>
-      <div class="sheet" id="sheet" hidden><span class="ph-face">КП</span><div><b data-t="pName"></b><small>0888 555 014</small></div></div>
-    </div>
-    <button class="btn dark big" type="button" id="new-btn"></button>
-    <p class="lane-msg" id="new-msg" role="status"></p>
-  </div>
-  <div class="verdict" id="verdict" hidden aria-live="polite">
-    <strong id="v-text"></strong>
-    <div class="bars"><span data-t="oldWay"></span><i id="b-old"></i><span data-t="newWay"></span><i id="b-new"></i></div>
-    <div class="verdict-acts"><button class="btn light big" type="button" data-open data-t="make"></button><button class="link" type="button" id="again" data-t="again"></button></div>
+  <div class="how new">
+    <h3 data-t="howNew"></h3>
+    <div class="scan" aria-hidden="true"><div id="cmp-card"></div><div class="sheet" id="cmp-sheet"></div></div>
+    <ol data-list="stepsNew"></ol>
+    <button class="btn dark big" type="button" data-open data-t="make"></button>
   </div>
 </section>
 

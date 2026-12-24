@@ -60,8 +60,6 @@ const js = [...FILES, "js/wallet.js", "js/premium.js", "js/app.js"].map(text).jo
 if (/<\/script/i.test(js)) throw Error("A closing script tag inside the script");
 fill("body", "</body>", () => `<script>(() => {\n${js}\n})();</script>\n</body>`);
 
-if (js.includes('const SELLER = "";')) throw Error("SELLER in js/premium.js is empty: the terms must say who sells");
-
 mkdirSync("dist", { recursive: true });
 writeFileSync("dist/index.html", html);
 cpSync("fonts", "dist/fonts", { recursive: true });

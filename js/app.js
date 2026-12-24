@@ -129,7 +129,7 @@ ${navigator.share ? `<button type="button" class="btn line" data-do="copy">${t("
 ${walletKinds().length ? `<div class="acts wallet">${walletHtml()}</div><p class="fine">${t("walletNote")}</p>` : ""}
 <label class="manual" id="manual" hidden><span>${t("copyFail")}</span><input id="manual-link" readonly></label>
 ${outgoing().logo ? `<p class="fine">${t("logoNote")}</p>` : ""}
-<div class="share-end">${SHOP.buy && paidId ? `<button type="button" class="link" id="proof">${t("getProof")}</button>` : ""}<a class="link" id="open-as" target="_blank" rel="noopener">${t("open")}</a><button type="button" class="link" id="back">${t("back")}</button></div>`;
+<div class="share-end"><a class="link" id="open-as" target="_blank" rel="noopener">${t("open")}</a><button type="button" class="link" id="back">${t("back")}</button></div>`;
 }
 function paintCode() {
   const c = outgoing(), svg = qrSvg(qrMode === "link" ? shareUrl(c) : vcard(c));
@@ -188,7 +188,6 @@ $("#ed-panel").addEventListener("click", async e => {
   else if (b.id === "clear-no") { $("#sure").hidden = true; $("#clear").hidden = false; }
   else if (b.id === "clear-yes") { card = { ...EMPTY }; store(); paintEditor(); $("#e-name").focus(); }
   else if (b.id === "of-buy") location.href = SHOP.buy;
-  else if (b.id === "proof") download("intro-premium.txt", new Blob([proofText()], { type: "text/plain;charset=utf-8" }));
   else if (b.id === "of-free") { freely = true; showShare(); }
   else if (b.id === "back") { sharing = offer = false; paintEditor(); $("#ed-title").focus(); }
   else if (b.dataset.mode) { qrMode = b.dataset.mode; paintCode(); }

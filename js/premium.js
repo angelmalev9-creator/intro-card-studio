@@ -2,8 +2,8 @@
 "use strict";
 // buy: the Stripe payment link. check: the function that confirms a purchase.
 const SHOP = { buy: "https://buy.stripe.com/6oU3cubwTac7clTdMK2Ry00", check: "https://oubnkwtknojtuxupifes.supabase.co/functions/v1/premium" };
-// Who sells, as it must stand in the terms: name, company number, address, email. The build stops while it is empty.
-const SELLER = "";
+// Stripe Managed Payments: Link sells to the buyer, sends the receipt and handles refunds.
+const LINK_HELP = "https://support.link.com/topics/sold-through-link";
 
 let paidId = "";
 try { paidId = localStorage.getItem("intro-premium") || ""; } catch {}
@@ -21,9 +21,7 @@ async function confirmPurchase(what) {
     return "ok";
   } catch { return "error"; }
 }
-const termsHtml = () => [`${t("seller")} ${SELLER}`, ...t("termsText")].map(x => `<p>${esc(x)}</p>`).join("");
-// The law wants the buyer to have the contract and their consent in a form they can keep.
-const proofText = () => "\ufeff" + [t("proofTitle"), `${t("proofNo")} ${paidId}`, `${t("seller")} ${SELLER}`, ...t("termsText"), t("proofConsent")].join("\r\n\r\n");
+const termsHtml = () => t("termsText").map(x => `<p>${esc(x)}</p>`).join("") + `<p><a href="${LINK_HELP}" target="_blank" rel="noopener">${t("termsHelp")}</a></p>`;
 const offerHtml = () => `<h2 id="ed-title" tabindex="-1">${t("ofTitle")}</h2><p class="sub">${t("ofLead")}</p>
 <p class="sum">€9.99 <small>${t("once")}</small></p><ul class="of-list">${listHtml("proList")}</ul>
 <button type="button" class="btn dark big wide" id="of-buy">${t("ofBuy")}</button><p class="fine">${t("ofFine")} <button type="button" class="link" data-terms>${t("terms")}</button></p>

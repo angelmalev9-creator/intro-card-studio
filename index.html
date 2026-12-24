@@ -31,6 +31,7 @@
 <script src="./js/card.js" defer></script>
 <script src="./js/render.js" defer></script>
 <script src="./js/wallet.js" defer></script>
+<script src="./js/premium.js" defer></script>
 <script src="./js/motion.js" defer></script>
 <script src="./js/app.js" defer></script>
 </head>
@@ -134,7 +135,7 @@
 
 <section class="last"><h2 data-h="lastTitle"></h2><button class="btn dark big" type="button" data-open data-t="make"></button></section>
 </main>
-<footer><a class="logo" href="./" aria-label="intro.">intro<i></i></a><span data-t="foot"></span><button class="link" type="button" id="privacy-open" data-t="privacy"></button></footer>
+<footer><a class="logo" href="./" aria-label="intro.">intro<i></i></a><span data-t="foot"></span><button class="link" type="button" id="privacy-open" data-t="privacy"></button><button class="link" type="button" data-terms data-t="terms"></button></footer>
 </div>
 
 <main id="profile" hidden>
@@ -155,6 +156,7 @@
 
 <dialog id="showqr"><button class="x" type="button" data-close data-a="close"></button><strong id="sq-name"></strong><div id="sq-code"></div><p data-t="showHint"></p></dialog>
 <dialog id="privacy" class="note"><button class="x" type="button" data-close data-a="close"></button><h2 data-t="privacy"></h2><p data-t="privacyText"></p></dialog>
+<dialog id="terms" class="note"><button class="x" type="button" data-close data-a="close"></button><h2 data-t="terms"></h2><div id="terms-text"></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="boot" role="alert"><p><b>Бутоните не работят, защото браузърът спря скрипта на страницата.</b> Презареди я или спри разширенията за този сайт. <span lang="en">Your browser stopped the page script. Reload, or turn extensions off for this site.</span></p><small id="boot-why"></small><a class="btn light" href="./">Презареди</a></div>
 </body>

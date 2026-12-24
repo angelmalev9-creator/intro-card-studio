@@ -56,9 +56,11 @@ const css = ["css/style.css", "css/card.css", "css/motion.css"].map(text).join("
 fill("styles", /(<link rel="stylesheet"[^>]*>\s*)+/, () => `<style>\n${css}</style>\n`);
 fill("scripts", /(<script src="[^>]*><\/script>\s*)+/, () => "");
 // One function scope for all files: nothing a browser extension defines can clash with our names.
-const js = [...FILES, "js/wallet.js", "js/app.js"].map(text).join("\n");
+const js = [...FILES, "js/wallet.js", "js/premium.js", "js/app.js"].map(text).join("\n");
 if (/<\/script/i.test(js)) throw Error("A closing script tag inside the script");
 fill("body", "</body>", () => `<script>(() => {\n${js}\n})();</script>\n</body>`);
+
+if (js.includes('const SELLER = "";')) throw Error("SELLER in js/premium.js is empty: the terms must say who sells");
 
 mkdirSync("dist", { recursive: true });
 writeFileSync("dist/index.html", html);

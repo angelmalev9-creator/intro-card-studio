@@ -4,7 +4,7 @@ const GROUND = { orbit: "#ff5f38", night: "#d4d6d0", blue: "#bfd0ff", paper: "#f
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
 /* ---------- state ---------- */
-let card = { ...EMPTY }, sharing = false, qrMode = "link", landing = "orbit";
+let card = { ...EMPTY }, sharing = false, offer = false, freely = false, qrMode = "link", landing = "orbit";
 try {
   const saved = JSON.parse(localStorage.getItem("intro-card") || "null");
   if (saved && typeof saved === "object") for (const k in EMPTY) if (typeof saved[k] === typeof EMPTY[k]) card[k] = saved[k];
@@ -67,6 +67,7 @@ function applyLanguage() {
   $$("[data-a]").forEach(el => el.setAttribute("aria-label", t(el.dataset.a)));
   $$("[data-list]").forEach(el => el.innerHTML = listHtml(el.dataset.list));
   $$("[data-lang]").forEach(el => { el.textContent = lang === "bg" ? "EN" : "БГ"; el.setAttribute("aria-label", t("otherLang")); });
+  $("#terms-text").innerHTML = termsHtml();
   $("#vs").innerHTML = versusHtml();
   $("#faq").innerHTML = faqHtml();
   $("#hero-swatches").innerHTML = swatchesHtml(landing);
@@ -79,26 +80,28 @@ function applyLanguage() {
 }
 
 /* ---------- editor ---------- */
+// The card that leaves this device: without Premium it is the free design, and the draft keeps everything.
+const outgoing = () => freely && !hasPremium() ? plain(clean(card)) : clean(card);
 const TYPES = { email: ["email", "email"], phone: ["tel", "tel"], website: ["url", "url"], name: ["text", "name"], role: ["text", "organization-title"], company: ["text", "organization"], linkedin: ["text", "off"], instagram: ["text", "off"] };
 const fieldHtml = f => `<label class="f f-${f}" for="e-${f}"><span>${t(f)}</span><input id="e-${f}" data-f="${f}" type="${TYPES[f][0] === "url" ? "text" : TYPES[f][0]}" inputmode="${TYPES[f][0]}" autocomplete="${TYPES[f][1]}" maxlength="${LIMITS[f]}" placeholder="${esc(t("ph")[f])}" value="${esc(card[f])}" aria-describedby="err-${f}"><small class="err" id="err-${f}" role="alert"></small></label>`;
 const COLORS = ["#ff5f38", "#e11d48", "#ffd12e", "#0a7d55", "#1f3dff", "#14110f"];
 
 function openEditor(theme) {
   if (theme) { card.theme = theme; card.accent = ""; store(); }
-  sharing = false; paintEditor(); $("#editor").showModal(); document.body.classList.add("locked");
+  sharing = offer = false; paintEditor(); $("#editor").showModal(); document.body.classList.add("locked");
   $("#ed-panel").scrollTop = 0;
   if (matchMedia("(hover:hover)").matches) $(card.name ? "#ed-title" : "#e-name").focus();
 }
 function paintPreview() {
-  const c = clean(card), text = sharing && qrMode === "offline" ? vcard(c) : sharing ? shareUrl(c) : vcard({ ...c, name: c.name || t("ph").name });
+  const c = sharing ? outgoing() : clean(card), text = sharing && qrMode === "offline" ? vcard(c) : sharing ? shareUrl(c) : vcard({ ...c, name: c.name || t("ph").name });
   $("#ed-card").innerHTML = cardHtml(c, { qr: qrSvg(text), empty: { name: t("yourName"), role: t("role") } });
   $("#ed-hint").textContent = t("edHint");
-  $("#editor").dataset.theme = card.theme; setGround(card.theme);
+  $("#editor").dataset.theme = c.theme; setGround(c.theme);
 }
 function paintEditor() {
   const panel = $("#ed-panel");
-  $("#editor").classList.toggle("sharing", sharing);
-  panel.innerHTML = sharing ? shareHtml() : `<h2 id="ed-title" tabindex="-1">${t("edTitle")}</h2><p class="sub">${t("edLead")}</p>
+  $("#editor").classList.toggle("sharing", sharing || offer);
+  panel.innerHTML = sharing ? shareHtml() : offer ? offerHtml() : `<h2 id="ed-title" tabindex="-1">${t("edTitle")}</h2><p class="sub">${t("edLead")}</p>
 <form id="ed-form" novalidate><div class="fields">${["name", "role", "company", "phone", "email", "website"].map(fieldHtml).join("")}</div>
 <details class="more" ${card.linkedin || card.instagram ? "open" : ""}><summary>${t("moreLinks")}</summary><div class="fields">${["linkedin", "instagram"].map(fieldHtml).join("")}</div></details>
 <fieldset><legend>${t("look")}</legend><div class="picks">${THEMES.map(th => `<button type="button" class="sw-${th}" data-look="${th}" aria-pressed="${card.theme === th}"><i></i>${THEME_NAMES[th]}</button>`).join("")}</div></fieldset>
@@ -110,7 +113,7 @@ function paintEditor() {
   marks(); paintPreview();
 }
 function marks() {
-  if (sharing) return;
+  if (sharing || offer) return;
   $$("[data-look]").forEach(b => b.setAttribute("aria-pressed", b.dataset.look === card.theme));
   $$("[data-color]").forEach(b => b.setAttribute("aria-pressed", b.dataset.color === card.accent));
   $(".own").classList.toggle("on", !!card.accent && !COLORS.includes(card.accent));
@@ -125,11 +128,11 @@ function shareHtml() {
 ${navigator.share ? `<button type="button" class="btn line" data-do="copy">${t("copy")}</button>` : ""}${["big", "wall", "png", "vcf"].map(a => `<button type="button" class="btn line" data-do="${a}">${t(a)}</button>`).join("")}</div>
 ${walletKinds().length ? `<div class="acts wallet">${walletHtml()}</div><p class="fine">${t("walletNote")}</p>` : ""}
 <label class="manual" id="manual" hidden><span>${t("copyFail")}</span><input id="manual-link" readonly></label>
-${card.logo ? `<p class="fine">${t("logoNote")}</p>` : ""}
+${outgoing().logo ? `<p class="fine">${t("logoNote")}</p>` : ""}
 <div class="share-end"><a class="link" id="open-as" target="_blank" rel="noopener">${t("open")}</a><button type="button" class="link" id="back">${t("back")}</button></div>`;
 }
 function paintCode() {
-  const c = clean(card), svg = qrSvg(qrMode === "link" ? shareUrl(c) : vcard(c));
+  const c = outgoing(), svg = qrSvg(qrMode === "link" ? shareUrl(c) : vcard(c));
   $("#qr-box").innerHTML = svg || `<p>${t("errQr")}</p>`;
   $("#mode-note").textContent = t(qrMode === "link" ? "qrLinkD" : "qrOfflineD");
   $$("[data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === qrMode));
@@ -158,13 +161,23 @@ $("#ed-panel").addEventListener("change", async e => {
   try { card.logo = await shrink(e.target.files[0]); store(); marks(); paintPreview(); } catch { toast(t("errLogo")); }
   e.target.value = "";
 });
+function showShare() { offer = false; sharing = true; paintEditor(); paintCode(); $("#ed-panel").scrollTop = 0; $("#ed-title").focus(); }
+function showOffer() { offer = true; sharing = false; paintEditor(); $("#ed-panel").scrollTop = 0; $("#ed-title").focus(); }
+async function restore(form) {
+  const button = form.querySelector("button"); button.disabled = true;
+  const said = await confirmPurchase({ email: form.email.value });
+  button.disabled = false;
+  if (said === "ok") { toast(t("ofBack")); showShare(); } else $("#of-say").textContent = t({ none: "ofNone", many: "ofMany" }[said] || "ofErr");
+}
 $("#ed-panel").addEventListener("submit", e => {
   e.preventDefault();
+  if (e.target.id === "of-restore") return restore(e.target);
   const bad = problems();
   FIELDS.forEach(f => { const el = $("#e-" + f); el.toggleAttribute("aria-invalid", !!bad[f]); if (bad[f]) el.setAttribute("aria-invalid", "true"); $("#err-" + f).textContent = bad[f] || ""; });
   const first = Object.keys(bad)[0];
   if (first) return $("#e-" + first).focus();
-  card = clean(card); store(); sharing = true; paintEditor(); paintCode(); $("#ed-panel").scrollTop = 0; $("#ed-title").focus();
+  card = clean(card); store(); freely = false;
+  if (hasPremium() || !isPremium(card)) showShare(); else showOffer();
 });
 $("#ed-panel").addEventListener("click", async e => {
   const b = e.target.closest("button"); if (!b) return;
@@ -174,14 +187,16 @@ $("#ed-panel").addEventListener("click", async e => {
   else if (b.id === "clear") { $("#sure").hidden = false; b.hidden = true; $("#clear-no").focus(); }
   else if (b.id === "clear-no") { $("#sure").hidden = true; $("#clear").hidden = false; }
   else if (b.id === "clear-yes") { card = { ...EMPTY }; store(); paintEditor(); $("#e-name").focus(); }
-  else if (b.id === "back") { sharing = false; paintEditor(); $("#ed-title").focus(); }
+  else if (b.id === "of-buy") location.href = SHOP.buy;
+  else if (b.id === "of-free") { freely = true; showShare(); }
+  else if (b.id === "back") { sharing = offer = false; paintEditor(); $("#ed-title").focus(); }
   else if (b.dataset.mode) { qrMode = b.dataset.mode; paintCode(); }
   else if (b.dataset.do) act(b.dataset.do);
-  else if (b.dataset.wallet) toWallet(b.dataset.wallet, clean(card), walletId());
+  else if (b.dataset.wallet) hasPremium() ? toWallet(b.dataset.wallet, outgoing(), walletId()) : showOffer();
 });
 
 async function act(what) {
-  const c = clean(card), link = shareUrl(c, true), code = qrMode === "link" ? shareUrl(c) : vcard(c), file = fileName(c.name);
+  const c = outgoing(), link = shareUrl(c, true), code = qrMode === "link" ? shareUrl(c) : vcard(c), file = fileName(c.name);
   if (what === "send") { try { await navigator.share({ title: c.name, url: link }); } catch (err) { if (err.name !== "AbortError") act("copy"); } }
   if (what === "copy") {
     try { await navigator.clipboard.writeText(link); toast(t("copied")); }
@@ -260,7 +275,7 @@ function paintProfile() {
   if (webUrl(c.website)) links.push([t("site"), webUrl(c.website), webHost(c.website)]);
   for (const k of ["linkedin", "instagram"]) if (socialUrl(k, c[k])) links.push([t(k), socialUrl(k, c[k]), c[k].replace(/^https?:\/\/(www\.)?[^/]+\/(in\/)?/i, "")]);
   $("#p-links").innerHTML = links.map(([label, href, text]) => `<a href="${esc(href)}" ${/^http/.test(href) ? 'target="_blank" rel="noopener noreferrer"' : ""}><b>${label}</b><span>${esc(text)}</span></a>`).join("");
-  $("#p-wallet").innerHTML = walletHtml();
+  $("#p-wallet").innerHTML = isPremium(c) ? walletHtml() : "";
   $("#p-brand").hidden = !c.brand;
 }
 $("#p-save").addEventListener("click", () => { download(fileName(received.name) + ".vcf", new Blob([vcard(received, true)], { type: "text/vcard;charset=utf-8" })); });
@@ -280,7 +295,8 @@ document.addEventListener("click", e => {
 });
 $("#editor").addEventListener("close", () => { document.body.classList.remove("locked"); landing = card.theme; setGround(landing); $("#q-name").value = card.name; $("#q-role").value = card.role; paintHero(); paintWall(); });
 $("#privacy-open").addEventListener("click", () => $("#privacy").showModal());
-$$("#showqr,#privacy").forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
+document.addEventListener("click", e => { if (e.target.closest("[data-terms]")) $("#terms").showModal(); });
+$$("#showqr,#privacy,#terms").forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
 addEventListener("hashchange", () => { if (/^#(c|card)=/.test(location.hash) || received) location.reload(); });
 
 if (matchMedia("(hover:hover)").matches && !calm.matches) {
@@ -294,4 +310,13 @@ new IntersectionObserver((seen, watch) => { if (seen.some(x => x.isIntersecting)
 $("#q-name").value = card.name; $("#q-role").value = card.role;
 setGround(landing); applyLanguage();
 if (brokenLink) toast(t("badLink"));
+// Back from Stripe: the address holds the id of the purchase.
+const bought = new URLSearchParams(location.search).get("paid");
+if (bought && SHOP.buy) (async () => {
+  const said = bought === paidId ? "ok" : await confirmPurchase({ session: bought });
+  if (said !== "ok") { openEditor(); showOffer(); $(".more").open = true; $("#of-say").textContent = t({ none: "ofNone", many: "ofMany" }[said] || "ofErr"); return; }
+  history.replaceState(null, "", location.pathname);
+  openEditor(); if (card.name.trim()) showShare();
+  toast(t("ofThanks"));
+})();
 document.documentElement.classList.add("ready");

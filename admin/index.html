@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>intro. Табло</title>
+<link rel="stylesheet" href="./admin.css">
+<script src="./admin.js" defer></script>
+</head>
+<body>
+<header><span class="logo">intro<i></i></span><h1>Табло</h1><span id="when" role="status"></span><button type="button" class="btn" id="reload">Обнови</button></header>
+<main>
+  <p id="say" role="alert" hidden></p>
+  <section id="tiles" class="tiles" aria-label="Общо"></section>
+  <section class="panel">
+    <div class="head"><h2>Последните 30 дни</h2><div class="tabs" role="group" aria-label="Какво да показва"><button type="button" data-show="buyers" aria-pressed="true">Покупки</button><button type="button" data-show="cards" aria-pressed="false">Направени визитки</button></div></div>
+    <div id="chart"></div>
+  </section>
+  <section class="panel" id="designs-panel"><h2>Кои дизайни избират</h2><div id="designs"></div></section>
+  <section class="panel">
+    <div class="head"><h2>Потребители</h2><div class="tabs" role="group" aria-label="Кои потребители"><button type="button" data-who="all" aria-pressed="true">Всички</button><button type="button" data-who="paid" aria-pressed="false">Premium</button><button type="button" data-who="free" aria-pressed="false">Безплатни</button></div><button type="button" class="btn line" id="csv">Свали за Excel</button></div>
+    <label class="find"><span>Търси по име, имейл или телефон</span><input type="search" id="find" autocomplete="off"></label>
+    <div id="users"></div>
+  </section>
+</main>
+<div id="tip" hidden></div>
+</body>
+</html>

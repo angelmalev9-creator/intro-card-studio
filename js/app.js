@@ -108,6 +108,7 @@ function paintEditor() {
 <fieldset id="colors"><legend>${t("color")}</legend><div class="dots"><button type="button" class="dot auto" data-color="" aria-label="${t("colorAuto")}" title="${t("colorAuto")}"></button>${COLORS.map(c => `<button type="button" class="dot" style="--c:${c}" data-color="${c}" aria-label="${c}"></button>`).join("")}<label class="dot own" title="${t("colorOwn")}"><input type="color" id="own" aria-label="${t("colorOwn")}" value="${card.accent || "#ff5f38"}"></label></div></fieldset>
 <fieldset><legend>${t("logo")}</legend><div class="logo-row"><label class="btn line"><input type="file" id="logo-file" accept="image/png,image/jpeg,image/webp">${t("addLogo")}</label><button type="button" class="link" id="logo-drop">${t("dropLogo")}</button></div></fieldset>
 <label class="switch"><input type="checkbox" id="brand" ${card.brand ? "checked" : ""}><span>${t("brandOn")}</span></label>
+<label class="switch keep"><input type="checkbox" id="keep" ${keepId ? "checked" : ""}><span>${t("keep")}</span></label>
 <button type="button" class="link clear" id="clear">${t("start")}</button><div id="sure" class="sure" hidden><span>${t("startSure")}</span><button type="button" class="link" id="clear-yes">${t("yesClear")}</button><button type="button" class="link" id="clear-no">${t("no")}</button></div>
 <div class="dock"><button class="btn dark big">${t("ready")}</button></div></form>`;
   marks(); paintPreview();
@@ -155,13 +156,14 @@ $("#ed-panel").addEventListener("input", e => {
     if (e.target.getAttribute("aria-invalid") && !problems()[f]) { e.target.removeAttribute("aria-invalid"); $("#err-" + f).textContent = ""; }
   } else if (e.target.id === "own") { card.accent = e.target.value; store(); marks(); paintPreview(); }
   else if (e.target.id === "brand") { card.brand = e.target.checked; store(); }
+  else if (e.target.id === "keep") { if (e.target.checked) newKeepId(); else dropContact(); }
 });
 $("#ed-panel").addEventListener("change", async e => {
   if (e.target.id !== "logo-file" || !e.target.files[0]) return;
   try { card.logo = await shrink(e.target.files[0]); store(); marks(); paintPreview(); } catch { toast(t("errLogo")); }
   e.target.value = "";
 });
-function showShare() { offer = false; sharing = true; paintEditor(); paintCode(); $("#ed-panel").scrollTop = 0; $("#ed-title").focus(); }
+function showShare() { offer = false; sharing = true; countCard(outgoing()); paintEditor(); paintCode(); $("#ed-panel").scrollTop = 0; $("#ed-title").focus(); }
 function showOffer() { offer = true; sharing = false; paintEditor(); $("#ed-panel").scrollTop = 0; $("#ed-title").focus(); }
 async function restore(form) {
   const button = form.querySelector("button"); button.disabled = true;
@@ -176,7 +178,7 @@ $("#ed-panel").addEventListener("submit", e => {
   FIELDS.forEach(f => { const el = $("#e-" + f); el.toggleAttribute("aria-invalid", !!bad[f]); if (bad[f]) el.setAttribute("aria-invalid", "true"); $("#err-" + f).textContent = bad[f] || ""; });
   const first = Object.keys(bad)[0];
   if (first) return $("#e-" + first).focus();
-  card = clean(card); store(); freely = false;
+  card = clean(card); store(); freely = false; keepContact(card);
   if (hasPremium() || !isPremium(card)) showShare(); else showOffer();
 });
 $("#ed-panel").addEventListener("click", async e => {
@@ -186,7 +188,7 @@ $("#ed-panel").addEventListener("click", async e => {
   else if (b.id === "logo-drop") { card.logo = ""; store(); marks(); paintPreview(); }
   else if (b.id === "clear") { $("#sure").hidden = false; b.hidden = true; $("#clear-no").focus(); }
   else if (b.id === "clear-no") { $("#sure").hidden = true; $("#clear").hidden = false; }
-  else if (b.id === "clear-yes") { card = { ...EMPTY }; store(); paintEditor(); $("#e-name").focus(); }
+  else if (b.id === "clear-yes") { card = { ...EMPTY }; store(); dropContact(); paintEditor(); $("#e-name").focus(); }
   else if (b.id === "of-buy") location.href = SHOP.buy;
   else if (b.id === "of-free") { freely = true; showShare(); }
   else if (b.id === "back") { sharing = offer = false; paintEditor(); $("#ed-title").focus(); }

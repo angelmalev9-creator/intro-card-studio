@@ -1,0 +1,106 @@
+/* "How it works". Classes s0..s4 on the section say which steps have been reached. */
+.motion{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);padding:0;overflow:clip}
+.mo-text{padding:clamp(32px,4vw,80px) 3vw clamp(32px,4vw,80px) var(--gut);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.mo-text h2{font-size:clamp(46px,min(5.5vw,9.6svh),96px)}.mo-lead{font-size:clamp(18px,1.4vw,21px);line-height:1.4;margin:20px 0 22px;max-width:30em}
+.mo-text ol{list-style:none;margin:0;padding:0;width:min(100%,560px)}
+.mo-text li button{position:relative;width:100%;min-height:54px;padding:12px 0;display:flex;align-items:center;gap:12px;text-align:left;font-size:clamp(18px,1.4vw,21px);line-height:1.25;font-weight:650;color:var(--dim);border-top:2px solid var(--rule)}
+.mo-text li button:hover,.mo-text [aria-current]{color:var(--k)}.mo-text [aria-current]{font-weight:800}
+.mo-text li button>i{position:absolute;left:0;right:0;top:-2px;height:4px;background:var(--k);transform:scaleX(0);transform-origin:0 0}
+.mo-text [aria-current]>i{transform:none}.playing [aria-current]>i{animation:mo-fill var(--ms) linear both}
+@keyframes mo-fill{from{transform:scaleX(0)}}
+.mo-text small{flex:none;background:#ffd12e;color:var(--k);font-size:14px;font-weight:750;border-radius:7px;padding:3px 9px}
+.mo-text .fine{margin:16px 0 22px;color:var(--dim);opacity:1}
+
+.mo-stage{position:relative;container-type:size;min-height:clamp(480px,82svh,820px);background:#ffd12e;overflow:hidden;--e:cubic-bezier(.22,1,.3,1);--pop:cubic-bezier(.3,1.6,.5,1)}
+.mo-stage::before{content:"";position:absolute;width:118cqh;aspect-ratio:1;border-radius:50%;background:#ffbf00;left:50%;top:34cqh;transform:translateX(-50%)}
+.mo-phone{--h:80cqh;position:absolute;left:50%;top:53cqh;height:var(--h);width:calc(var(--h)*.485);margin:calc(var(--h)*-.5) 0 0 calc(var(--h)*-.2425);transition:transform .9s var(--e),opacity .5s}
+.mo-body{position:relative;height:100%;border-radius:15% / 7.3%;background:#14110f;padding:3.4%;box-shadow:-14px 18px 0 #14110f26;container-type:inline-size}
+.mo-who{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translateX(-50%);white-space:nowrap;font-weight:800;font-size:clamp(16px,1.3vw,19px)}
+/* One phone in the middle at first, then both, then theirs in front. */
+.mo-a{transform:rotate(-3deg)}
+.s2 .mo-a{transform:translateX(calc(-1*min(24.5cqw,24cqh))) rotate(-4deg) scale(.94)}
+.s3 .mo-a{transform:translateX(calc(-1*min(25cqw,26cqh))) rotate(-5deg) scale(.86)}
+.mo-b{transform:translateX(90cqw) rotate(16deg);opacity:0}
+.s2 .mo-b{opacity:1;transform:translateX(min(24.5cqw,24cqh)) rotate(-5deg) scale(.94)}
+.s3 .mo-b{transform:translateX(min(23cqw,21cqh)) rotate(2deg)}
+
+.mo-glass{position:relative;height:100%;border-radius:13cqw;overflow:hidden;background:#14110f;color:#14110f;font-weight:650;line-height:1.2}
+.mo-glass>*{position:absolute;inset:0}
+.mo-glass .mo-island{inset:3cqw auto auto 50%;width:27cqw;height:7.5cqw;margin-left:-13.5cqw;border-radius:9cqw;background:#14110f;z-index:9}
+.mo-qr{background:#fff;border-radius:5cqw;overflow:hidden}.mo-qr svg{display:block;width:100%}
+.mo-tap{position:absolute;width:19cqw;height:19cqw;margin:-9.5cqw;border-radius:50%;background:#14110f59;border:1cqw solid #fff;opacity:0;z-index:8}
+@keyframes mo-tap{0%{opacity:0;transform:scale(2)}35%{opacity:1;transform:scale(1)}55%{opacity:1;transform:scale(.72)}100%{opacity:0;transform:scale(1.35)}}
+
+/* 1: the side button goes in twice */
+.mo-key{position:absolute;right:-2.6cqw;top:31%;width:3.4cqw;height:13%;border-radius:0 2cqw 2cqw 0;background:#14110f}
+.mo-twice{position:absolute;left:calc(100% + 5cqw);top:37.5%;translate:0 -50%;background:#14110f;color:#fff;font-weight:800;font-size:9.5cqw;line-height:1;padding:3.6cqw 5cqw;border-radius:5cqw;white-space:nowrap;opacity:0;transform:scale(.5);transform-origin:0 50%;transition:opacity .2s,transform .3s}
+.motion:not(.s1) .mo-twice{opacity:1;transform:none;transition:opacity .2s .5s,transform .45s .5s var(--pop)}
+.motion:not(.s1) .mo-key{animation:mo-press .34s 1s 2 both}
+.motion:not(.s1) .mo-a .mo-body{animation:mo-nudge .34s 1s 2 both}
+@keyframes mo-press{45%{transform:translateX(-2.6cqw);background:#e11d48}}
+@keyframes mo-nudge{45%{transform:translateX(-1.6%)}}
+.mo-lock{background:var(--ground);color:var(--gk);transition:transform .6s var(--e),opacity .4s}
+.mo-lock time{position:absolute;left:0;right:0;top:17%;text-align:center;font:800 37cqw/1 var(--big)}
+.mo-lock::after{content:"";position:absolute;width:120cqw;aspect-ratio:1;border-radius:50%;left:-10cqw;top:62%;background:currentColor;opacity:.1}
+.s1 .mo-lock{transform:scale(.92);opacity:.4}
+
+/* 2: the wallet comes up, a finger picks the card, the pass opens */
+.mo-wallet{background:#f4f3f1;transform:translateY(101%);transition:transform .7s var(--e)}
+.s1 .mo-wallet{transform:none}
+.mo-wallet>b{position:absolute;left:7cqw;top:15cqw;font-size:12cqw;font-weight:800;letter-spacing:-.03em}
+.mo-other,.mo-mine{position:absolute;left:5cqw;right:5cqw;transform:translateY(120cqw);transition:transform .75s var(--e)}
+.mo-other{height:53cqw;border-radius:5cqw;color:#fff;font-size:6.4cqw;padding:4cqw 5cqw}
+.bank{top:36cqw;background:#3b4048}.club{top:51cqw;background:#0a7d55}.mo-mine{top:66cqw;border-radius:4.2% / 7.1%;box-shadow:0 -2px 0 #14110f22}
+.s1 .mo-other,.s1 .mo-mine{transform:none}.s1 .bank{transition-delay:.12s}.s1 .club{transition-delay:.2s}.s1 .mo-mine{transition-delay:.28s}
+.mo-wallet .mo-tap{left:50%;top:95cqw}
+.s1:not(.s2) .mo-wallet .mo-tap{animation:mo-tap .8s 1.25s both}
+.mo-pass{background:var(--ground);color:var(--gk);inset:14cqw 4cqw 5cqw;border-radius:7cqw;padding:7cqw 7cqw 0;display:flex;flex-direction:column;box-shadow:0 0 0 1px #14110f22;opacity:0}
+.s1 .mo-pass{opacity:1}
+.motion:not(.s1) .mo-pass{animation:mo-shut .35s both}
+.s1:not(.s2) .mo-pass{animation:mo-open .75s 1.85s var(--e) both}
+@keyframes mo-shut{from{opacity:1}to{opacity:0;transform:translateY(60cqw)}}
+@keyframes mo-open{from{opacity:0;transform:translateY(52cqw) scale(.98);clip-path:inset(0 0 56% 0 round 6cqw)}15%{opacity:1}to{opacity:1;transform:none;clip-path:inset(0 0 0 0 round 7cqw)}}
+.mo-pass b{font-size:8cqw;font-weight:850;letter-spacing:-.05em}.mo-pass strong{font:850 var(--fs)/.88 var(--big);text-transform:uppercase;letter-spacing:-.012em;margin-top:6cqw}
+.mo-pass span{font-size:6.4cqw;margin-top:2.4cqw}.mo-pass .mo-qr{width:64cqw;margin:auto auto 8cqw}
+
+/* 3: the other phone looks at the code */
+.mo-camera{background:#24211f}
+.mo-aim{position:absolute;left:13cqw;right:13cqw;top:46cqw;padding:9cqw;background:var(--ground);border-radius:4cqw;transform:rotate(5deg) scale(.7);transition:transform .8s .5s var(--e)}
+.s2 .mo-aim{transform:none}
+.mo-aim>i{position:absolute;width:15cqw;height:15cqw;border:2cqw solid #ffd12e;opacity:0;transition:transform .5s .95s var(--pop),opacity .2s .95s}
+.mo-aim>i:nth-of-type(1){left:3cqw;top:3cqw;border-width:2cqw 0 0 2cqw;transform:translate(-9cqw,-9cqw)}
+.mo-aim>i:nth-of-type(2){right:3cqw;top:3cqw;border-width:2cqw 2cqw 0 0;transform:translate(9cqw,-9cqw)}
+.mo-aim>i:nth-of-type(3){left:3cqw;bottom:3cqw;border-width:0 0 2cqw 2cqw;transform:translate(-9cqw,9cqw)}
+.mo-aim>i:nth-of-type(4){right:3cqw;bottom:3cqw;border-width:0 2cqw 2cqw 0;transform:translate(9cqw,9cqw)}
+.s2 .mo-aim>i{opacity:1;transform:none}
+.mo-found{position:absolute;left:8cqw;right:8cqw;top:136cqw;background:#ffd12e;border-radius:8cqw;padding:4.4cqw;text-align:center;font-size:6.6cqw;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateY(10cqw) scale(.8);transition:transform .5s var(--pop),opacity .2s}
+.s2 .mo-found{opacity:1;transform:none;transition-delay:1.6s}
+
+/* 4: your card opens there */
+.mo-page{background:var(--ground);color:var(--gk);padding:16cqw 6cqw 0;text-align:center;transform:translateY(101%);transition:transform .75s var(--e)}
+.s3 .mo-page{transform:none}
+.mo-page>.card{box-shadow:-1.6cqw 2cqw 0 #14110f2b}.mo-page>strong{display:block;font:850 var(--fs)/.88 var(--big);text-transform:uppercase;margin-top:8cqw}.mo-page>span{display:block;font-size:6.6cqw;margin-top:2.4cqw}
+.mo-page>em{position:relative;display:block;font-style:normal;font-weight:750;background:#14110f;color:#fff;border-radius:5cqw;font-size:7.4cqw;padding:6cqw 0;margin:6cqw 0 2.4cqw}
+.mo-page>p{background:#fff;color:#14110f;border-radius:5cqw;font-size:6.4cqw;padding:4.4cqw 5cqw;margin-top:2cqw;text-align:left;font-weight:700}
+[data-theme=mint] .mo-page>em{background:#def07f;color:#0c3325}
+.mo-page .mo-tap{left:50%;top:50%}
+
+/* 5: saved */
+.s4 .mo-page .mo-tap{animation:mo-tap .8s .35s both}
+.mo-glass>.mo-saved{inset:auto 0 0;height:88cqw;background:#fff;border-radius:10cqw 10cqw 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 6cqw;box-shadow:0 0 0 200cqw #14110f00;transform:translateY(102%);transition:transform .4s var(--e),box-shadow .4s}
+.s4 .mo-glass>.mo-saved{transform:none;box-shadow:0 0 0 200cqw #14110f80;transition:transform .7s .95s var(--e),box-shadow .5s .95s}
+.mo-saved i{width:30cqw;height:30cqw;border-radius:50%;background:#0a7d55 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.500l4.500 4.500L19 7' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E") center/64% no-repeat;transform:scale(0);transition:transform .3s}
+.s4 .mo-saved i{transform:none;transition:transform .55s 1.35s var(--pop)}
+.mo-saved b{font-size:9.6cqw;font-weight:800;line-height:1.1;margin-top:5cqw}.mo-saved span{font-size:6.6cqw;color:#5b5752;margin-top:1.6cqw}
+
+#mo-toggle{position:absolute;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;background:#14110f;color:#fff;z-index:5}
+#mo-toggle::before{content:"";position:absolute;left:17px;top:16px;width:14px;height:16px;border:solid #fff;border-width:0 5px;box-sizing:border-box}
+#mo-toggle.paused::before{left:19px;top:15px;width:0;height:0;border-width:9px 0 9px 14px;border-color:transparent transparent transparent #fff}
+@media(max-width:900px){
+ .motion{grid-template-columns:minmax(0,1fr)}.mo-text{display:contents}
+ .mo-text>*{margin-inline:max(16px,4.4vw)}.mo-text h2{margin-top:64px}.mo-lead{margin-block:16px 24px}
+ .mo-stage{order:1;min-height:0;height:clamp(440px,64svh,640px)}.mo-phone{--h:74cqh;top:51cqh}#mo-toggle{width:44px;height:44px;right:10px;bottom:8px}#mo-toggle::before{left:15px;top:14px}#mo-toggle.paused::before{left:17px;top:13px}
+ .s2 .mo-a{transform:translateX(-23.5cqw) rotate(-4deg) scale(.88)}.s2 .mo-b{transform:translateX(23.5cqw) rotate(-5deg) scale(.88)}.s3 .mo-a{transform:translateX(-26cqw) rotate(-5deg) scale(.8)}.s3 .mo-b{transform:translateX(20cqw) rotate(2deg)}
+ .mo-text ol{order:2;width:auto;margin:14px max(16px,4.4vw) 0}.mo-text .fine{order:3;margin-inline:max(16px,4.4vw)}.mo-text .btn{order:4;margin-bottom:24px}
+ .mo-text li:first-child button{border-top-color:transparent}
+}

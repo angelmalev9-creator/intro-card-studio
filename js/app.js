@@ -32,12 +32,18 @@ function paintHero() {
   $("#ph-role").textContent = c.role;
   $$("#hero-swatches button").forEach(b => b.setAttribute("aria-pressed", b.dataset.theme === landing));
   paintCompare();
+  paintMotion();
 }
 function paintWall() {
   $("#wall").innerHTML = wallHtml(shown);
 }
-let wallTimer;
+let wallTimer, refreshMotion;
 function paintLanding(now) { paintHero(); clearTimeout(wallTimer); if (now) paintWall(); else wallTimer = setTimeout(paintWall, 150); }
+function paintMotion() {
+  const c = cmpCard({ ...clean(card), theme: landing, accent: "" });
+  $("#mo-a").innerHTML = motionYours(c);
+  $("#mo-b").innerHTML = motionTheirs(c);
+}
 function paintCompare() {
   const c = cmpCard({ ...clean(card), theme: landing, accent: "" });
   $("#n-old").textContent = typedCount(c);
@@ -64,8 +70,10 @@ function applyLanguage() {
   $("#vs").innerHTML = versusHtml();
   $("#faq").innerHTML = faqHtml();
   $("#hero-swatches").innerHTML = swatchesHtml(landing);
+  $("#mo-steps").innerHTML = motionSteps();
   $$("[data-demo-qr]").forEach(el => el.innerHTML = qrSvg(vcard(sample())));
   paintLanding(true);
+  refreshMotion?.();
   if ($("#editor").open) paintEditor();
   if (received) paintProfile();
 }
@@ -280,6 +288,7 @@ if (matchMedia("(hover:hover)").matches && !calm.matches) {
   stage.addEventListener("pointermove", e => { const r = stage.getBoundingClientRect(); tilt.style.setProperty("--rx", ((e.clientY - r.top) / r.height - .5) * -12 + "deg"); tilt.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * 16 + "deg"); });
   stage.addEventListener("pointerleave", () => { tilt.style.setProperty("--rx", "0deg"); tilt.style.setProperty("--ry", "0deg"); });
 }
+refreshMotion = startMotion($("#how"), calm.matches);
 // The keys are pressed one by one when the comparison comes into view.
 new IntersectionObserver((seen, watch) => { if (seen.some(x => x.isIntersecting)) { $("#try").classList.add("run"); watch.disconnect(); } }, { threshold: .4 }).observe($("#cmp-keys"));
 $("#q-name").value = card.name; $("#q-role").value = card.role;

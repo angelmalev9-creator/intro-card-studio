@@ -25,11 +25,13 @@
 <link rel="preload" href="./fonts/sofia-sans-extra-condensed-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./css/style.css">
 <link rel="stylesheet" href="./css/card.css">
+<link rel="stylesheet" href="./css/motion.css">
 <script src="./vendor/qrcode.js" defer></script>
 <script src="./js/i18n.js" defer></script>
 <script src="./js/card.js" defer></script>
 <script src="./js/render.js" defer></script>
 <script src="./js/wallet.js" defer></script>
+<script src="./js/motion.js" defer></script>
 <script src="./js/app.js" defer></script>
 </head>
 <body>
@@ -38,7 +40,7 @@
 <div id="site">
 <header class="top">
   <a class="logo" href="./" aria-label="intro.">intro<i></i></a>
-  <nav><a href="#try" data-t="navTry"></a><a href="#styles" data-t="navStyles"></a><a href="#price" data-t="navPrice"></a></nav>
+  <nav><a href="#how" data-t="navHow"></a><a href="#try" data-t="navTry"></a><a href="#styles" data-t="navStyles"></a><a href="#price" data-t="navPrice"></a></nav>
   <button class="lang" type="button" data-lang></button>
   <button class="btn dark" type="button" data-open data-t="make"></button>
 </header>
@@ -67,6 +69,20 @@
     <div class="tilt" id="hero-card"></div>
   </div>
   <div class="swatches" role="group" id="hero-swatches"></div>
+</section>
+
+<section class="motion s0 s1 s2 s3 s4" id="how">
+  <div class="mo-text">
+    <h2 data-t="moTitle"></h2><p class="mo-lead" data-t="moLead"></p>
+    <ol id="mo-steps"></ol>
+    <p class="fine" data-t="moNote"></p>
+    <button class="btn dark big" type="button" data-open data-t="make"></button>
+  </div>
+  <div class="mo-stage">
+    <div class="mo-phone mo-a" aria-hidden="true"><span class="mo-who" data-t="moYou"></span><div class="mo-body" id="mo-a"></div></div>
+    <div class="mo-phone mo-b" aria-hidden="true"><span class="mo-who" data-t="moThem"></span><div class="mo-body" id="mo-b"></div></div>
+    <button type="button" id="mo-toggle" data-a="pause"></button>
+  </div>
 </section>
 
 <section class="cmp" id="try">

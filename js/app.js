@@ -16,7 +16,7 @@ let received = null, brokenLink = false;
 try { received = decodeHash(location.hash); } catch { brokenLink = true; }
 
 function store() { try { localStorage.setItem("intro-card", JSON.stringify(card)); } catch {} }
-const clean = c => { const o = { ...c }; FIELDS.forEach(f => o[f] = o[f].trim()); return o; };
+const clean = c => { const o = { ...c }; FIELDS.forEach(f => o[f] = o[f].trim()); return splitSites(o); };
 let toastTimer;
 function toast(msg) { const el = $("#toast"); el.textContent = msg; el.classList.add("on"); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("on"), 3000); }
 function setGround(theme) { document.documentElement.dataset.theme = theme; $("meta[name=theme-color]")?.setAttribute("content", GROUND[theme]); }
@@ -84,7 +84,7 @@ function applyLanguage() {
 /* ---------- editor ---------- */
 // The card that leaves this device: without Premium it is the free design, and the draft keeps everything.
 const outgoing = () => freely && !hasPremium() ? plain(clean(card)) : clean(card);
-const TYPES = { email: ["email", "email"], phone: ["tel", "tel"], website: ["url", "url"], name: ["text", "name"], role: ["text", "organization-title"], company: ["text", "organization"], linkedin: ["text", "off"], instagram: ["text", "off"] };
+const TYPES = { email: ["email", "email"], phone: ["tel", "tel"], website: ["url", "url"], website2: ["url", "off"], name: ["text", "name"], role: ["text", "organization-title"], company: ["text", "organization"], linkedin: ["text", "off"], instagram: ["text", "off"] };
 const fieldHtml = f => `<label class="f f-${f}" for="e-${f}"><span>${t(f)}</span><input id="e-${f}" data-f="${f}" type="${TYPES[f][0] === "url" ? "text" : TYPES[f][0]}" inputmode="${TYPES[f][0]}" autocomplete="${TYPES[f][1]}" maxlength="${LIMITS[f]}" placeholder="${esc(t("ph")[f])}" value="${esc(card[f])}" aria-describedby="err-${f}"><small class="err" id="err-${f}" role="alert"></small></label>`;
 const COLORS = ["#ff5f38", "#e11d48", "#ffd12e", "#0a7d55", "#1f3dff", "#14110f"];
 
@@ -105,7 +105,7 @@ function paintEditor() {
   $("#editor").classList.toggle("sharing", sharing || offer);
   panel.innerHTML = sharing ? shareHtml() : offer ? offerHtml() : `<h2 id="ed-title" tabindex="-1">${t("edTitle")}</h2><p class="sub">${t("edLead")}</p>
 <form id="ed-form" novalidate><div class="fields">${["name", "role", "company", "phone", "email", "website"].map(fieldHtml).join("")}</div>
-<details class="more" ${card.linkedin || card.instagram ? "open" : ""}><summary>${t("moreLinks")}</summary><div class="fields">${["linkedin", "instagram"].map(fieldHtml).join("")}</div></details>
+<details class="more" ${card.website2 || card.linkedin || card.instagram ? "open" : ""}><summary>${t("moreLinks")}</summary><div class="fields">${["website2", "linkedin", "instagram"].map(fieldHtml).join("")}</div></details>
 <fieldset><legend>${t("look")}</legend>${[["moving", ANIMATED], ["still", STILL]].map(([kind, list]) => `<p class="picks-head">${t(kind)}</p><div class="picks">${list.map(th => `<button type="button" class="sw-${th}" data-look="${th}" aria-pressed="${card.theme === th}"><i></i>${THEME_NAMES[th]}</button>`).join("")}</div>`).join("")}</fieldset>
 <fieldset id="colors"><legend>${t("color")}</legend><div class="dots"><button type="button" class="dot auto" data-color="" aria-label="${t("colorAuto")}" title="${t("colorAuto")}"></button>${COLORS.map(c => `<button type="button" class="dot" style="--c:${c}" data-color="${c}" aria-label="${c}"></button>`).join("")}<label class="dot own" title="${t("colorOwn")}"><input type="color" id="own" aria-label="${t("colorOwn")}" value="${card.accent || "#ff5f38"}"></label></div></fieldset>
 <fieldset><legend>${t("logo")}</legend><div class="logo-row"><label class="btn line"><input type="file" id="logo-file" accept="image/png,image/jpeg,image/webp">${t("addLogo")}</label><button type="button" class="link" id="logo-drop">${t("dropLogo")}</button></div></fieldset>
@@ -146,7 +146,7 @@ function problems() {
   const c = clean(card), out = {};
   if (!c.name) out.name = t("errName");
   if (c.email && !isEmail(c.email)) out.email = t("errEmail");
-  if (c.website && !webUrl(c.website)) out.website = t("errWeb");
+  for (const f of ["website", "website2"]) if (c[f] && !webUrl(c[f])) out[f] = t("errWeb");
   return out;
 }
 function closeAll(e) { e.closest("dialog").close(); }
@@ -179,7 +179,7 @@ $("#ed-panel").addEventListener("submit", e => {
   const bad = problems();
   FIELDS.forEach(f => { const el = $("#e-" + f); el.toggleAttribute("aria-invalid", !!bad[f]); if (bad[f]) el.setAttribute("aria-invalid", "true"); $("#err-" + f).textContent = bad[f] || ""; });
   const first = Object.keys(bad)[0];
-  if (first) return $("#e-" + first).focus();
+  if (first) { const el = $("#e-" + first); el.closest("details")?.setAttribute("open", ""); return el.focus(); }
   card = clean(card); store(); freely = false; keepContact(card);
   if (hasPremium() || !isPremium(card)) showShare(); else showOffer();
 });
@@ -276,7 +276,7 @@ function paintProfile() {
   const links = [];
   if (/\d{3}/.test(c.phone)) links.push([t("call"), "tel:" + c.phone.replace(/[^\d+*#]/g, ""), c.phone]);
   if (isEmail(c.email)) links.push([t("mail"), "mailto:" + encodeURIComponent(c.email).replace("%40", "@"), c.email]);
-  if (webUrl(c.website)) links.push([t("site"), webUrl(c.website), webHost(c.website)]);
+  for (const url of sites(c)) links.push([t("site"), url, webHost(url)]);
   for (const k of ["linkedin", "instagram"]) if (socialUrl(k, c[k])) links.push([t(k), socialUrl(k, c[k]), c[k].replace(/^https?:\/\/(www\.)?[^/]+\/(in\/)?/i, "")]);
   $("#p-links").innerHTML = links.map(([label, href, text]) => `<a href="${esc(href)}" ${/^http/.test(href) ? 'target="_blank" rel="noopener noreferrer"' : ""}><b>${label}</b><span>${esc(text)}</span></a>`).join("");
   $("#p-wallet").innerHTML = isPremium(c) ? walletHtml() : "";

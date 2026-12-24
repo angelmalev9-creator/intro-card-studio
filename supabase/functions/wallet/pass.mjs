@@ -5,7 +5,7 @@ import { ICONS } from "./icons.mjs";
 
 export const SITE = "https://angelmalev9-creator.github.io/intro-card-studio/";
 // Same order as FIELDS and THEMES in js/card.js: this is the format of the share link.
-const FIELDS = ["name", "role", "company", "email", "phone", "website", "linkedin", "instagram"];
+const FIELDS = ["name", "role", "company", "email", "phone", "website", "linkedin", "instagram", "website2"];
 const THEMES = ["orbit", "night", "blue", "paper", "mint", "minimal", "aurum", "neon", "cosmos", "tide", "tempo", "echo", "flora", "prisma", "skyline", "rodina", "atelier", "pop"];
 // Background, text and label colour. "ac" is the colour that the person picked, or the one the design comes with.
 const LOOK = {
@@ -16,8 +16,8 @@ const LOOK = {
   skyline: ["#ff9a62", "#2a1440", "#2a1440", "#ffd45c"], rodina: ["#fbf7ee", "#1c1512", "#5b5752", "#c3122f"], atelier: ["#f6f8f4", "#12343a", "#12343a", "#0b6e78"], pop: ["#6fd6ff", "#14110f", "#14110f", "#ff2f62"]
 };
 const SAY = {
-  bg: { phone: "Телефон", email: "Имейл", role: "Дейност", company: "Фирма", website: "Уебсайт", linkedin: "LinkedIn", instagram: "Instagram", open: "Отвори визитката", scan: "Сканирай ме", card: "Визитка" },
-  en: { phone: "Phone", email: "Email", role: "Role", company: "Company", website: "Website", linkedin: "LinkedIn", instagram: "Instagram", open: "Open the card", scan: "Scan me", card: "Business card" }
+  bg: { phone: "Телефон", email: "Имейл", role: "Дейност", company: "Фирма", website: "Уебсайт", website2: "Втори уебсайт", linkedin: "LinkedIn", instagram: "Instagram", open: "Отвори визитката", scan: "Сканирай ме", card: "Визитка" },
+  en: { phone: "Phone", email: "Email", role: "Role", company: "Company", website: "Website", website2: "Second website", linkedin: "LinkedIn", instagram: "Instagram", open: "Open the card", scan: "Scan me", card: "Business card" }
 };
 
 const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
@@ -41,7 +41,7 @@ export function readCard(c) {
   if (!/^[\w-]{4,2200}$/.test(c)) return null;
   let v;
   try { v = new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(atob(c.replace(/-/g, "+").replace(/_/g, "/")), x => x.charCodeAt(0))).split("\u001f"); } catch { return null; }
-  const card = Object.fromEntries(FIELDS.map((f, i) => [f, (v[i] || "").trim().slice(0, 110)]));
+  const card = Object.fromEntries(FIELDS.map((f, i) => [f, (v[i < 8 ? i : i + 3] || "").trim().slice(0, 110)]));
   if (!card.name) return null;
   card.theme = THEMES[v[8]] || "minimal";
   card.accent = /^[0-9a-f]{6}$/i.test(v[9] || "") && card.theme !== "minimal" ? "#" + v[9] : "";
@@ -92,7 +92,7 @@ export function applePass(card, row, { strip, logo, id, lang }) {
     ...(logo ? {} : { logoText: card.company || "intro." }),
     backgroundColor: css(bg), foregroundColor: css(ink), labelColor: css(label), suppressStripShine: true,
     barcodes: [{ format: "PKBarcodeFormatQR", message: card.url, messageEncoding: "iso-8859-1", altText: say.scan }],
-    storeCard: { secondaryFields: some(["phone", "email"]), backFields: [{ key: "open", label: say.open, value: card.url }, ...some(["role", "company", "phone", "email", "website", "linkedin", "instagram"])] }
+    storeCard: { secondaryFields: some(["phone", "email"]), backFields: [{ key: "open", label: say.open, value: card.url }, ...some(["role", "company", "phone", "email", "website", "website2", "linkedin", "instagram"])] }
   };
   const files = { "pass.json": strToU8(JSON.stringify(pass)), "strip@3x.png": bytes(strip) };
   for (const n in ICONS) files[n] = bytes(ICONS[n]);

@@ -6,9 +6,10 @@ const THEMES = ["orbit", "night", "blue", "paper", "mint", "minimal", "aurum", "
 const ANIMATED = ["aurum", "neon", "cosmos", "tide", "tempo", "echo", "flora", "prisma", "skyline"];
 const STILL = THEMES.filter(th => !ANIMATED.includes(th));
 const THEME_NAMES = { orbit: "Terra", night: "Obsidian", blue: "Cobalt", paper: "Maison", mint: "Grove", minimal: "Essential", aurum: "Aurum", neon: "Neon", cosmos: "Cosmos", tide: "Tide", tempo: "Tempo", echo: "Echo", flora: "Flora", prisma: "Prisma", skyline: "Skyline", rodina: "Rodina", atelier: "Atelier", pop: "Pop" };
-const FIELDS = ["name", "role", "company", "email", "phone", "website", "linkedin", "instagram"];
-const LIMITS = { name: 65, role: 75, company: 65, email: 90, phone: 35, website: 110, linkedin: 90, instagram: 60 };
-const EMPTY = { name: "", role: "", company: "", email: "", phone: "", website: "", linkedin: "", instagram: "", theme: "orbit", accent: "", logo: "", brand: true };
+// Also positions in the share link: the first eight come before the design, every later one after it. Add only at the end.
+const FIELDS = ["name", "role", "company", "email", "phone", "website", "linkedin", "instagram", "website2"];
+const LIMITS = { name: 65, role: 75, company: 65, email: 90, phone: 35, website: 110, linkedin: 90, instagram: 60, website2: 110 };
+const EMPTY = { name: "", role: "", company: "", email: "", phone: "", website: "", linkedin: "", instagram: "", website2: "", theme: "orbit", accent: "", logo: "", brand: true };
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const isEmail = s => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s || "");
@@ -19,10 +20,16 @@ function webUrl(s) {
   if (!s) return "";
   try {
     const u = new URL(/^https?:\/\//i.test(s) ? s : "https://" + s);
-    return /^https?:$/.test(u.protocol) && u.hostname.includes(".") ? u.href : "";
+    return /^https?:$/.test(u.protocol) && /^[^,;|]+\.[^,;|]+$/.test(u.hostname) ? u.href : "";
   } catch { return ""; }
 }
 const webHost = s => { const u = webUrl(s); return u ? new URL(u).hostname.replace(/^www\./, "") : ""; };
+const sites = c => [c.website, c.website2].map(webUrl).filter(Boolean);
+// "one.com ; two.com" typed in the first field counts as two addresses.
+function splitSites(c) {
+  const two = c.website2 ? [] : c.website.split(/[\s;,|]+(?:\/\s+)?/).filter(Boolean);
+  return two.length === 2 && two.every(webUrl) ? { ...c, website: two[0], website2: two[1] } : c;
+}
 function socialUrl(kind, s) {
   s = (s || "").trim();
   if (!s) return "";
@@ -47,7 +54,7 @@ function vcard(c, withPhoto = false) {
   if (c.role) lines.push("TITLE:" + vcEsc(c.role));
   if (c.phone) lines.push("TEL;TYPE=CELL:" + vcEsc(c.phone));
   if (c.email) lines.push("EMAIL;TYPE=INTERNET:" + vcEsc(c.email));
-  for (const u of [webUrl(c.website), socialUrl("linkedin", c.linkedin), socialUrl("instagram", c.instagram)]) if (u) lines.push("URL:" + vcEsc(u));
+  for (const u of [...sites(c), socialUrl("linkedin", c.linkedin), socialUrl("instagram", c.instagram)]) if (u) lines.push("URL:" + vcEsc(u));
   if (withPhoto && isLogo(c.logo)) {
     const [, type, data] = c.logo.match(/^data:image\/(\w+);base64,(.+)$/);
     lines.push(("PHOTO;ENCODING=b;TYPE=" + type.toUpperCase() + ":" + data).match(/.{1,72}/g).join("\r\n "));
@@ -60,7 +67,7 @@ const toB64 = str => btoa(Array.from(new TextEncoder().encode(str), b => String.
 const fromB64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), x => x.charCodeAt(0)));
 
 function encodeCard(c, withLogo) {
-  const values = [...FIELDS.map(f => c[f]), THEMES.indexOf(c.theme), c.accent.replace("#", ""), c.brand ? "" : "0"];
+  const values = [...FIELDS.slice(0, 8).map(f => c[f]), THEMES.indexOf(c.theme), c.accent.replace("#", ""), c.brand ? "" : "0", ...FIELDS.slice(8).map(f => c[f])];
   let out = toB64(values.join("\u001f").replace(/\u001f+$/, ""));
   if (withLogo && isLogo(c.logo)) {
     const [, type, data] = c.logo.match(/^data:image\/(\w+);base64,(.+)$/);
@@ -79,7 +86,7 @@ function decodeHash(hash) {
   }
   if (!hash.startsWith("#c=")) return null;
   const [text, logo] = hash.slice(3).split("."), v = fromB64(text).split("\u001f"), c = { ...EMPTY };
-  FIELDS.forEach((f, i) => c[f] = (v[i] || "").slice(0, LIMITS[f]));
+  FIELDS.forEach((f, i) => c[f] = (v[i < 8 ? i : i + 3] || "").slice(0, LIMITS[f]));
   c.theme = THEMES[v[8]];
   c.accent = "#" + (v[9] || "");
   c.brand = v[10] !== "0";
@@ -180,9 +187,9 @@ function cardHtml(c, { qr = "", empty = {}, tag = "div" } = {}) {
   const name = c.name.trim() || empty.name || "", role = c.role || (c.name ? "" : empty.role) || "";
   const lines = nameLines(name);
   const accent = isHex(c.accent) ? `--ac:${c.accent};--on:${inkOn(c.accent)};` : "";
-  const contact = [c.phone, c.email, webHost(c.website)].filter(Boolean).slice(0, 3);
+  const contact = [c.phone, c.email, ...new Set(sites(c).map(webHost))].filter(Boolean);
   const mark = isLogo(c.logo) ? `<img src="${esc(c.logo)}" alt="">` : esc(initials(name));
-  return `<${tag} class="card t-${c.theme}" style="${accent}--fs:${nameSize(lines, ...NAME_FIT[c.theme])}cqw">
+  return `<${tag} class="card t-${c.theme}${contact.length > 3 ? " four" : ""}" style="${accent}--fs:${nameSize(lines, ...NAME_FIT[c.theme])}cqw">
 <i class="art" aria-hidden="true">${c.theme === "echo" ? echoRows(name) : ART[c.theme] || ""}</i><b class="mark">${mark}</b><span class="co">${esc(c.company)}</span>
 <span class="who"><strong>${lines.map(esc).join("<br>")}</strong><em>${esc(role)}</em></span>
 <span class="info">${contact.map(x => `<span>${esc(x)}</span>`).join("")}</span>${qr ? `<span class="qr">${qr}</span>` : ""}</${tag}>`;

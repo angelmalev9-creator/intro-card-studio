@@ -47,6 +47,7 @@ const TEXT = {
     send: "Изпрати", copy: "Копирай линка", big: "Покажи на цял екран", wall: "Тапет за заключен екран", png: "QR код като снимка", vcf: "Файл с контакта", open: "Виж я като получател", back: "Промени визитката",
     logoNote: "Логото е в линка, но не и в QR кода, защото той трябва да се чете лесно.",
     copied: "Линкът е копиран", copyFail: "Браузърът не позволи копиране. Маркирай линка:", saved: "Свалено", showHint: "Насочи камерата към кода", scanMe: "Сканирай ме",
+    appleWallet: "Добави в Apple Wallet", googleWallet: "Добави в Google Wallet", walletNote: "За да се направи картата за Wallet, данните минават през нашия сървър и не се пазят там.", errWallet: "Картата не можа да се направи. Опитай пак.",
     saveContact: "Запази контакта", call: "Обади се", mail: "Пиши имейл", site: "Уебсайт", makeYours: "Направи си своя, безплатно е", badLink: "Този линк е непълен. Помоли човека да ти го прати отново."
   },
   en: {
@@ -96,6 +97,7 @@ const TEXT = {
     send: "Send", copy: "Copy link", big: "Show full screen", wall: "Lock screen wallpaper", png: "QR code as an image", vcf: "Contact file", open: "View as recipient", back: "Edit the card",
     logoNote: "Your logo is in the link but not in the QR code, which has to stay easy to scan.",
     copied: "Link copied", copyFail: "The browser blocked copying. Select the link:", saved: "Downloaded", showHint: "Point a camera at the code", scanMe: "Scan me",
+    appleWallet: "Add to Apple Wallet", googleWallet: "Add to Google Wallet", walletNote: "To make the Wallet pass, your details go through our server and are not kept there.", errWallet: "The pass could not be made. Try again.",
     saveContact: "Save contact", call: "Call", mail: "Email", site: "Website", makeYours: "Make your own, it's free", badLink: "This link is incomplete. Ask them to send it again."
   }
 };

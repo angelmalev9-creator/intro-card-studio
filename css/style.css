@@ -173,3 +173,4 @@ fieldset{margin-top:20px}.picks{display:grid;grid-template-columns:repeat(3,1fr)
 @media(max-width:600px){.wall{grid-template-columns:1fr}.swatches button{padding:0 12px}.sharing .ed-view{display:none}.sharing#editor[open]{grid-template:auto minmax(0,1fr) / minmax(0,1fr)}.picks{grid-template-columns:1fr 1fr}.logo{font-size:30px}.top .btn{padding-inline:14px}}
 @media(max-height:560px) and (max-width:900px){.ed-view{display:none}#editor[open]{grid-template:auto minmax(0,1fr) / minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+#p-wallet{width:min(100%,470px);display:grid;gap:8px}#p-wallet:not(:empty){margin-top:12px}.acts.wallet{margin-top:10px}.acts.wallet .btn:only-child{grid-column:1/-1}

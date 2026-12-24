@@ -115,6 +115,7 @@ function shareHtml() {
 <div class="modes" role="group"><button type="button" data-mode="link">${t("qrLink")}</button><button type="button" data-mode="offline">${t("qrOffline")}</button></div><p class="sub" id="mode-note"></p>
 <div class="acts"><button type="button" class="btn dark big" data-do="${navigator.share ? "send" : "copy"}">${t(navigator.share ? "send" : "copy")}</button>
 ${navigator.share ? `<button type="button" class="btn line" data-do="copy">${t("copy")}</button>` : ""}${["big", "wall", "png", "vcf"].map(a => `<button type="button" class="btn line" data-do="${a}">${t(a)}</button>`).join("")}</div>
+${walletKinds().length ? `<div class="acts wallet">${walletHtml()}</div><p class="fine">${t("walletNote")}</p>` : ""}
 <label class="manual" id="manual" hidden><span>${t("copyFail")}</span><input id="manual-link" readonly></label>
 ${card.logo ? `<p class="fine">${t("logoNote")}</p>` : ""}
 <div class="share-end"><a class="link" id="open-as" target="_blank" rel="noopener">${t("open")}</a><button type="button" class="link" id="back">${t("back")}</button></div>`;
@@ -168,6 +169,7 @@ $("#ed-panel").addEventListener("click", async e => {
   else if (b.id === "back") { sharing = false; paintEditor(); $("#ed-title").focus(); }
   else if (b.dataset.mode) { qrMode = b.dataset.mode; paintCode(); }
   else if (b.dataset.do) act(b.dataset.do);
+  else if (b.dataset.wallet) toWallet(b.dataset.wallet, clean(card), walletId());
 });
 
 async function act(what) {
@@ -187,6 +189,15 @@ async function act(what) {
     canvas.toBlob(blob => { download(file + (what === "png" ? "-qr.png" : "-wallpaper.png"), blob); toast(t("saved")); });
   }
 }
+// Adding the card again after a change replaces the old pass on an iPhone, because the id stays the same.
+function walletId() {
+  try {
+    let id = localStorage.getItem("intro-wallet-id");
+    if (!id) localStorage.setItem("intro-wallet-id", id = [...crypto.getRandomValues(new Uint8Array(12))].map(x => x.toString(16).padStart(2, "0")).join(""));
+    return id;
+  } catch { return ""; }
+}
+const toWallet = (kind, c, id) => addToWallet(kind, c, id).catch(() => toast(t("errWallet")));
 function download(name, blob) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
 
 function drawQr(x, q, left, top, size) {
@@ -241,9 +252,12 @@ function paintProfile() {
   if (webUrl(c.website)) links.push([t("site"), webUrl(c.website), webHost(c.website)]);
   for (const k of ["linkedin", "instagram"]) if (socialUrl(k, c[k])) links.push([t(k), socialUrl(k, c[k]), c[k].replace(/^https?:\/\/(www\.)?[^/]+\/(in\/)?/i, "")]);
   $("#p-links").innerHTML = links.map(([label, href, text]) => `<a href="${esc(href)}" ${/^http/.test(href) ? 'target="_blank" rel="noopener noreferrer"' : ""}><b>${label}</b><span>${esc(text)}</span></a>`).join("");
+  $("#p-wallet").innerHTML = walletHtml();
   $("#p-brand").hidden = !c.brand;
 }
 $("#p-save").addEventListener("click", () => { download(fileName(received.name) + ".vcf", new Blob([vcard(received, true)], { type: "text/vcard;charset=utf-8" })); });
+
+$("#p-wallet").addEventListener("click", e => { const b = e.target.closest("[data-wallet]"); if (b) toWallet(b.dataset.wallet, received); });
 
 /* ---------- wiring ---------- */
 $("#quick").addEventListener("input", e => { card[e.target.name] = e.target.value; store(); paintLanding(); });

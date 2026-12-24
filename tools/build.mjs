@@ -53,12 +53,13 @@ const css = ["css/style.css", "css/card.css"].map(text).join("\n").replaceAll(".
 fill("styles", /(<link rel="stylesheet"[^>]*>\s*)+/, () => `<style>\n${css}</style>\n`);
 fill("scripts", /(<script src="[^>]*><\/script>\s*)+/, () => "");
 // One function scope for all files: nothing a browser extension defines can clash with our names.
-const js = [...FILES, "js/app.js"].map(text).join("\n");
+const js = [...FILES, "js/wallet.js", "js/app.js"].map(text).join("\n");
 if (/<\/script/i.test(js)) throw Error("A closing script tag inside the script");
 fill("body", "</body>", () => `<script>(() => {\n${js}\n})();</script>\n</body>`);
 
 mkdirSync("dist", { recursive: true });
 writeFileSync("dist/index.html", html);
 cpSync("fonts", "dist/fonts", { recursive: true });
+cpSync("wallet", "dist/wallet", { recursive: true });
 cpSync("favicon.svg", "dist/favicon.svg");
 console.log("dist/index.html", Math.round(html.length / 1024) + " KB");

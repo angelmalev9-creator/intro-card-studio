@@ -6,7 +6,7 @@ import vm from "node:vm";
 
 process.chdir(fileURLToPath(new URL("..", import.meta.url)));
 const text = f => readFileSync(f, "utf8");
-const FILES = ["vendor/qrcode.js", "js/i18n.js", "js/card.js", "js/render.js"];
+const FILES = ["vendor/qrcode.js", "js/i18n.js", "js/card.js", "js/render.js", "js/motion.js"];
 
 const page = vm.createContext({ navigator: { language: "bg" }, TextEncoder, TextDecoder, URL, btoa, atob });
 vm.runInContext(FILES.map(text).join("\n"), page);
@@ -38,6 +38,9 @@ const slots = {
   "ph-name": "esc(sample().name)",
   "ph-role": "esc(sample().role)",
   "hero-swatches": "swatchesHtml('orbit')",
+  "mo-steps": "motionSteps()",
+  "mo-a": "motionYours({ ...sample(), theme: 'orbit' })",
+  "mo-b": "motionTheirs({ ...sample(), theme: 'orbit' })",
   "n-old": "String(typedCount(sample()))",
   "cmp-paper": "paperHtml(sample())",
   "cmp-keys": "keysHtml(sample())",
@@ -49,7 +52,7 @@ const slots = {
 };
 for (const id in slots) fill("#" + id, new RegExp(`(<(\\w+)\\b[^>]*\\bid="${id}"[^>]*>)</\\2>`), (_, open, tag) => `${open}${run(slots[id])}</${tag}>`);
 
-const css = ["css/style.css", "css/card.css"].map(text).join("\n").replaceAll("../fonts/", "./fonts/");
+const css = ["css/style.css", "css/card.css", "css/motion.css"].map(text).join("\n").replaceAll("../fonts/", "./fonts/");
 fill("styles", /(<link rel="stylesheet"[^>]*>\s*)+/, () => `<style>\n${css}</style>\n`);
 fill("scripts", /(<script src="[^>]*><\/script>\s*)+/, () => "");
 // One function scope for all files: nothing a browser extension defines can clash with our names.

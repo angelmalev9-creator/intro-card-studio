@@ -6,11 +6,14 @@ import { ICONS } from "./icons.mjs";
 export const SITE = "https://angelmalev9-creator.github.io/intro-card-studio/";
 // Same order as FIELDS and THEMES in js/card.js: this is the format of the share link.
 const FIELDS = ["name", "role", "company", "email", "phone", "website", "linkedin", "instagram"];
-const THEMES = ["orbit", "night", "blue", "paper", "mint", "minimal"];
+const THEMES = ["orbit", "night", "blue", "paper", "mint", "minimal", "aurum", "neon", "cosmos", "tide", "tempo", "echo", "flora", "prisma", "skyline", "rodina", "atelier", "pop"];
 // Background, text and label colour. "ac" is the colour that the person picked, or the one the design comes with.
 const LOOK = {
   orbit: ["ac", "", "", "#ff5f38"], night: ["#141414", "#f4f2ec", "#bdb9b0", "#e7e3da"], blue: ["ac", "", "", "#1f3dff"],
-  paper: ["#fffdf8", "ac", "#4a1522", "#a40f3a"], mint: ["#123f30", "#ffffff", "#def07f", "#1d6b45"], minimal: ["#ffffff", "#14110f", "#5b5752", "#14110f"]
+  paper: ["#fffdf8", "ac", "#4a1522", "#a40f3a"], mint: ["#123f30", "#ffffff", "#def07f", "#1d6b45"], minimal: ["#ffffff", "#14110f", "#5b5752", "#14110f"],
+  aurum: ["#0e2a20", "#efe6cf", "#dec08a", "#c8922b"], neon: ["#140c18", "#ffffff", "#ff9ad2", "#ff2f9e"], cosmos: ["#3a0d3f", "#ffffff", "#ffc163", "#ffb52e"], tide: ["#05373a", "#f0fffb", "#93e2d5", "#12b5a5"],
+  tempo: ["#5b22e6", "#ffffff", "#d0f957", "#d0f957"], echo: ["ac", "", "", "#ffd12e"], flora: ["#ffeadb", "#4b1030", "#4b1030", "#ef476f"], prisma: ["#cfd0ff", "#16131f", "#16131f", "#8f7bff"],
+  skyline: ["#ff9a62", "#2a1440", "#2a1440", "#ffd45c"], rodina: ["#fbf7ee", "#1c1512", "#5b5752", "#c3122f"], atelier: ["#f6f8f4", "#12343a", "#12343a", "#0b6e78"], pop: ["#6fd6ff", "#14110f", "#14110f", "#ff2f62"]
 };
 const SAY = {
   bg: { phone: "Телефон", email: "Имейл", role: "Дейност", company: "Фирма", website: "Уебсайт", linkedin: "LinkedIn", instagram: "Instagram", open: "Отвори визитката", scan: "Сканирай ме", card: "Визитка" },

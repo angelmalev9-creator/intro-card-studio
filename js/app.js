@@ -1,6 +1,7 @@
 "use strict";
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const GROUND = { orbit: "#ff5f38", night: "#d4d6d0", blue: "#bfd0ff", paper: "#ffbfd2", mint: "#123f30", minimal: "#ececea" };
+const GROUND = { orbit: "#ff5f38", night: "#d4d6d0", blue: "#bfd0ff", paper: "#ffbfd2", mint: "#123f30", minimal: "#ececea",
+  aurum: "#e6d2a0", neon: "#ff9ad2", cosmos: "#ffc163", tide: "#93e2d5", tempo: "#d0f957", echo: "#fff0b3", flora: "#92cf9d", prisma: "#d9dde6", skyline: "#b9a8f2", rodina: "#c3122f", atelier: "#bad8d5", pop: "#ffe45c" };
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
 /* ---------- state ---------- */
@@ -30,6 +31,7 @@ function paintHero() {
   $("#ph-face").textContent = initials(c.name);
   $("#ph-name").textContent = c.name;
   $("#ph-role").textContent = c.role;
+  if (!$(`#hero-swatches [data-theme=${landing}]`)) $("#hero-swatches").innerHTML = swatchesHtml(landing);
   $$("#hero-swatches button").forEach(b => b.setAttribute("aria-pressed", b.dataset.theme === landing));
   paintCompare();
   paintMotion();
@@ -104,7 +106,7 @@ function paintEditor() {
   panel.innerHTML = sharing ? shareHtml() : offer ? offerHtml() : `<h2 id="ed-title" tabindex="-1">${t("edTitle")}</h2><p class="sub">${t("edLead")}</p>
 <form id="ed-form" novalidate><div class="fields">${["name", "role", "company", "phone", "email", "website"].map(fieldHtml).join("")}</div>
 <details class="more" ${card.linkedin || card.instagram ? "open" : ""}><summary>${t("moreLinks")}</summary><div class="fields">${["linkedin", "instagram"].map(fieldHtml).join("")}</div></details>
-<fieldset><legend>${t("look")}</legend><div class="picks">${THEMES.map(th => `<button type="button" class="sw-${th}" data-look="${th}" aria-pressed="${card.theme === th}"><i></i>${THEME_NAMES[th]}</button>`).join("")}</div></fieldset>
+<fieldset><legend>${t("look")}</legend>${[["moving", ANIMATED], ["still", STILL]].map(([kind, list]) => `<p class="picks-head">${t(kind)}</p><div class="picks">${list.map(th => `<button type="button" class="sw-${th}" data-look="${th}" aria-pressed="${card.theme === th}"><i></i>${THEME_NAMES[th]}</button>`).join("")}</div>`).join("")}</fieldset>
 <fieldset id="colors"><legend>${t("color")}</legend><div class="dots"><button type="button" class="dot auto" data-color="" aria-label="${t("colorAuto")}" title="${t("colorAuto")}"></button>${COLORS.map(c => `<button type="button" class="dot" style="--c:${c}" data-color="${c}" aria-label="${c}"></button>`).join("")}<label class="dot own" title="${t("colorOwn")}"><input type="color" id="own" aria-label="${t("colorOwn")}" value="${card.accent || "#ff5f38"}"></label></div></fieldset>
 <fieldset><legend>${t("logo")}</legend><div class="logo-row"><label class="btn line"><input type="file" id="logo-file" accept="image/png,image/jpeg,image/webp">${t("addLogo")}</label><button type="button" class="link" id="logo-drop">${t("dropLogo")}</button></div></fieldset>
 <label class="switch"><input type="checkbox" id="brand" ${card.brand ? "checked" : ""}><span>${t("brandOn")}</span></label>

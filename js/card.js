@@ -1,8 +1,11 @@
 // Card data, encoding and rendering. No page state lives here.
 "use strict";
 
-const THEMES = ["orbit", "night", "blue", "paper", "mint", "minimal"];
-const THEME_NAMES = { orbit: "Terra", night: "Obsidian", blue: "Cobalt", paper: "Maison", mint: "Grove", minimal: "Essential" };
+// Share links hold the position in this list: add new designs only at the end.
+const THEMES = ["orbit", "night", "blue", "paper", "mint", "minimal", "aurum", "neon", "cosmos", "tide", "tempo", "echo", "flora", "prisma", "skyline", "rodina", "atelier", "pop"];
+const ANIMATED = ["aurum", "neon", "cosmos", "tide", "tempo", "echo", "flora", "prisma", "skyline"];
+const STILL = THEMES.filter(th => !ANIMATED.includes(th));
+const THEME_NAMES = { orbit: "Terra", night: "Obsidian", blue: "Cobalt", paper: "Maison", mint: "Grove", minimal: "Essential", aurum: "Aurum", neon: "Neon", cosmos: "Cosmos", tide: "Tide", tempo: "Tempo", echo: "Echo", flora: "Flora", prisma: "Prisma", skyline: "Skyline", rodina: "Rodina", atelier: "Atelier", pop: "Pop" };
 const FIELDS = ["name", "role", "company", "email", "phone", "website", "linkedin", "instagram"];
 const LIMITS = { name: 65, role: 75, company: 65, email: 90, phone: 35, website: 110, linkedin: 90, instagram: 60 };
 const EMPTY = { name: "", role: "", company: "", email: "", phone: "", website: "", linkedin: "", instagram: "", theme: "orbit", accent: "", logo: "", brand: true };
@@ -123,7 +126,55 @@ function nameLines(name) {
 function nameSize(lines, max, room, ratio) {
   return Math.min(max, room / (Math.max(...lines.map(w => [...w].length)) * ratio), lines.length > 2 ? max * .66 : max).toFixed(2);
 }
-const NAME_FIT = { orbit: [17, 62, .43], night: [7.6, 60, .58], blue: [18.5, 64, .43], paper: [11.5, 57, .55], mint: [17, 62, .43], minimal: [8.4, 60, .58] };
+const NAME_FIT = { orbit: [17, 62, .43], night: [7.6, 60, .58], blue: [18.5, 64, .43], paper: [11.5, 57, .55], mint: [17, 62, .43], minimal: [8.4, 60, .58],
+  aurum: [15, 62, .47], neon: [12, 60, .56], cosmos: [13.5, 60, .43], tide: [10.6, 62, .6], tempo: [14, 60, .43], echo: [18, 64, .43], flora: [12.5, 54, .55], prisma: [10.4, 60, .6], skyline: [14, 60, .43], rodina: [14, 58, .43], atelier: [8.6, 56, .6], pop: [18, 60, .43] };
+
+/* ---------- drawings inside the card, for the designs that need more than a background ---------- */
+const range = n => Array.from({ length: n }, (_, i) => i);
+const svg = (box, inside, cls = "") => `<svg viewBox="${box}"${cls && ` class="${cls}"`}>${inside}</svg>`;
+const box = (x, y, w, h) => `M${x} ${y}h${w}v${h}h-${w}z`;
+const wave = (high, cls) => svg("0 0 200 40", `<path d="M0 ${high}Q25 0 50 ${high}T100 ${high}T150 ${high}T200 ${high}V40H0z"/>`, cls);
+const flower = cls => svg("-50 -50 100 100", range(9).map(i => `<ellipse cy="-28" rx="11.5" ry="21" transform="rotate(${i * 40})"/>`).join("") + '<circle r="11"/>', cls);
+
+// Buildings as [left, width, height]. Every window belongs to one of three groups that light up in turn.
+const TOWERS = [[0, 11, 9], [11, 9, 12], [20, 13, 7], [33, 8, 11], [41, 12, 8], [53, 9, 12.5], [62, 7, 9], [69, 10, 25], [79, 9, 33], [88, 12, 28]];
+function skyline() {
+  const lit = ["", "", ""];
+  TOWERS.forEach(([x, w, h], n) => { for (let i = 0; i < Math.floor((w - 1.6) / 2.4); i++) for (let j = 0; j < Math.floor((h - 2) / 3); j++) { const g = (i * 5 + j * 3 + n * 7) % 5; if (g < 3) lit[g] += box(+(x + 1.4 + i * 2.4).toFixed(1), +(36 - h + 1.8 + j * 3).toFixed(1), 1.2, 1.6); } });
+  return svg("0 0 100 36", `<path d="${TOWERS.map(([x, w, h]) => box(x, 36 - h, w, h)).join("")}"/>` + lit.map((d, i) => `<path class="lit l${i}" d="${d}"/>`).join(""));
+}
+// One motif of cross-stitch, a quarter of it: the rest is its mirror image.
+const STITCH = ["1000001", "0100011", "0010110", "0001100", "1011010", "0110001", "1100011"];
+function embroidery() {
+  let d = "";
+  for (const m of range(5)) for (const y of range(13)) for (const x of range(13)) if (STITCH[Math.min(y, 12 - y)][Math.min(x, 12 - x)] === "1") d += box(x, y + m * 14, .86, .86);
+  return svg("0 0 13 69", `<path d="${d}"/>`);
+}
+function halftone() {
+  let d = "";
+  for (const row of range(17)) for (const col of range(20)) {
+    const x = col * 5 + (row % 2) * 2.5, y = row * 4, r = +Math.min(2.7, (50 - Math.hypot(100 - x, (66 - y) * 1.15)) * .11).toFixed(2);
+    if (r > .3) d += `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0-${2 * r} 0`;
+  }
+  return svg("0 0 100 58.8", `<path d="${d}"/>`);
+}
+const ART = {
+  aurum: svg("0 0 100 58.8", `<path d="${range(19).map(i => { const a = i * Math.PI / 36; return `M${(100 - 17 * Math.cos(a)).toFixed(1)} ${(74 - 17 * Math.sin(a)).toFixed(1)}L${(100 - 46 * Math.cos(a)).toFixed(1)} ${(74 - 46 * Math.sin(a)).toFixed(1)}`; }).join("")}"/><circle cx="100" cy="74" r="17"/><circle cx="100" cy="74" r="46"/><circle cx="100" cy="74" r="48"/>`) + "<i></i>",
+  neon: "<i></i>",
+  cosmos: "<i></i><i></i><i></i>",
+  tide: wave(8, "w1") + wave(10, "w2") + wave(7, "w3"),
+  tempo: range(9).map(i => `<i style="--i:${i}"></i>`).join(""),
+  flora: flower("f1") + flower("f2"),
+  prisma: "<i></i>",
+  skyline: skyline(),
+  rodina: embroidery(),
+  pop: halftone()
+};
+// Rows of the person's own name. Each row holds the same text twice, so it can slide by half and start over.
+function echoRows(name) {
+  const once = (name.toUpperCase() + " \u2022 ").repeat(Math.ceil(30 / (name.length + 3)));
+  return range(5).map(() => `<u>${esc(once + once)}</u>`).join("");
+}
 
 function cardHtml(c, { qr = "", empty = {}, tag = "div" } = {}) {
   const name = c.name.trim() || empty.name || "", role = c.role || (c.name ? "" : empty.role) || "";
@@ -132,7 +183,7 @@ function cardHtml(c, { qr = "", empty = {}, tag = "div" } = {}) {
   const contact = [c.phone, c.email, webHost(c.website)].filter(Boolean).slice(0, 3);
   const mark = isLogo(c.logo) ? `<img src="${esc(c.logo)}" alt="">` : esc(initials(name));
   return `<${tag} class="card t-${c.theme}" style="${accent}--fs:${nameSize(lines, ...NAME_FIT[c.theme])}cqw">
-<i class="art"></i><b class="mark">${mark}</b><span class="co">${esc(c.company)}</span>
+<i class="art" aria-hidden="true">${c.theme === "echo" ? echoRows(name) : ART[c.theme] || ""}</i><b class="mark">${mark}</b><span class="co">${esc(c.company)}</span>
 <span class="who"><strong>${lines.map(esc).join("<br>")}</strong><em>${esc(role)}</em></span>
 <span class="info">${contact.map(x => `<span>${esc(x)}</span>`).join("")}</span>${qr ? `<span class="qr">${qr}</span>` : ""}</${tag}>`;
 }

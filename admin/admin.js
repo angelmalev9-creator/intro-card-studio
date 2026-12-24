@@ -87,7 +87,7 @@ async function drop(b) {
 }
 function paint() { paintTiles(); paintChart(); paintDesigns(); paintUsers(); }
 
-const WHY = { refused: "Сървърът не позна таблото и не даде данните.", "no key": "Липсва ключът от Stripe в Supabase (STRIPE_READ_KEY)." };
+const WHY = { open: "Таблото още не е заключено, затова не показва данни. Във Vercel отвори проекта intro-admin, Settings, Deployment Protection, и избери All Deployments.", refused: "Сървърът не позна таблото и не даде данните.", "no key": "Липсва ключът от Stripe в Supabase (STRIPE_READ_KEY)." };
 async function load() {
   $("#reload").disabled = true; $("#when").textContent = "Зареждам…";
   let why = "";

@@ -1,7 +1,7 @@
 // Premium: a one-time purchase on Stripe. While SHOP is empty nothing is sold and everything stays open.
 "use strict";
 // buy: the Stripe payment link. check: the function that confirms a purchase.
-const SHOP = { buy: "https://buy.stripe.com/6oU3cubwTac7clTdMK2Ry00", check: "https://oubnkwtknojtuxupifes.supabase.co/functions/v1/premium" };
+const SHOP = { buy: "https://buy.stripe.com/9B6eVceJ54RN0Db5ge2Ry01", check: "https://oubnkwtknojtuxupifes.supabase.co/functions/v1/premium" };
 // Stripe Managed Payments: Link sells to the buyer, sends the receipt and handles refunds.
 const LINK_HELP = "https://support.link.com/topics/sold-through-link";
 

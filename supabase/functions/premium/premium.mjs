@@ -12,7 +12,12 @@ export async function findPurchase({ session, email }, shop, fetcher) {
   };
   // A full discount code leaves nothing to pay, and that is a purchase too.
   const paid = s => s && s.payment_link === shop.link && s.status === "complete" && ["paid", "no_payment_required"].includes(s.payment_status);
-  if (/^cs_(live|test)_\w{10,200}$/.test(session)) { const s = await ask("/" + session); return paid(s) ? s.id : null; }
+  if (/^cs_(live|test)_\w{10,200}$/.test(session)) {
+    const s = await ask("/" + session);
+    if (paid(s)) return s.id;
+    console.log("premium: session", s ? "is known, " + s.status + ", " + s.payment_status : "is unknown to this " + (shop.key.includes("_live_") ? "live" : "test") + " key");
+    return null;
+  }
   if (/^[^\s@]{1,64}@[^\s@]+\.[^\s@]+$/.test(email)) {
     const list = await ask("?" + new URLSearchParams({ "customer_details[email]": email, limit: "20" }));
     return list?.data.find(paid)?.id || null;

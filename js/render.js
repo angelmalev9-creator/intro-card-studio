@@ -4,8 +4,10 @@ const sample = () => ({ ...EMPTY, name: t("ph").name, role: t("ph").role, compan
 
 // Fewer details in this code keep it coarse enough to scan straight off a screen.
 const heroHtml = c => cardHtml(c, { qr: qrSvg(vcard({ ...EMPTY, name: c.name, phone: c.phone, email: c.email })) });
-const swatchesHtml = on => THEMES.map(th => `<button type="button" class="sw-${th}" data-theme="${th}" aria-pressed="${th === on}"><i></i>${THEME_NAMES[th]}</button>`).join("");
-const wallHtml = cardFor => THEMES.map(th => `<button type="button" class="tile g-${th}" data-pick="${th}">${cardHtml(cardFor(th), { tag: "span" })}<span class="tile-name"><b>${THEME_NAMES[th]}</b><span>${t("styleSay")[th]}</span></span><span class="tile-go">${t("useStyle")}</span></button>`).join("");
+const HERO = ["orbit", "aurum", "neon", "cosmos", "flora", "prisma", "minimal"];
+const swatchesHtml = on => (HERO.includes(on) ? HERO : [on, ...HERO]).map(th => `<button type="button" class="sw-${th}" data-theme="${th}" aria-pressed="${th === on}"><i></i>${THEME_NAMES[th]}</button>`).join("") + `<a href="#styles">${t("allStyles")}</a>`;
+const wallHtml = cardFor => [["moving", ANIMATED], ["still", STILL]].map(([kind, list]) => `<div class="wall-head"><h3>${t(kind)}</h3><p>${t(kind + "Say")}</p></div><div class="wall-row">${list.map(th => tileHtml(th, cardFor)).join("")}</div>`).join("");
+const tileHtml = (th, cardFor) => `<button type="button" class="tile g-${th}" data-pick="${th}">${cardHtml(cardFor(th), { tag: "span" })}<span class="tile-name"><b>${THEME_NAMES[th]}</b><span>${t("styleSay")[th]}</span></span><span class="tile-go">${t("useStyle")}</span></button>`;
 
 // The comparison counts the characters of a real contact: the visitor's own as soon as there is a name.
 const cmpCard = c => c.name.trim() ? { ...c, phone: c.phone || sample().phone, email: c.email || t("anyEmail") } : { ...sample(), theme: c.theme };

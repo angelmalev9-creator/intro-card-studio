@@ -22,6 +22,8 @@ async function confirmPurchase(what) {
   } catch { return "error"; }
 }
 const termsHtml = () => [`${t("seller")} ${SELLER}`, ...t("termsText")].map(x => `<p>${esc(x)}</p>`).join("");
+// The law wants the buyer to have the contract and their consent in a form they can keep.
+const proofText = () => "\ufeff" + [t("proofTitle"), `${t("proofNo")} ${paidId}`, `${t("seller")} ${SELLER}`, ...t("termsText"), t("proofConsent")].join("\r\n\r\n");
 const offerHtml = () => `<h2 id="ed-title" tabindex="-1">${t("ofTitle")}</h2><p class="sub">${t("ofLead")}</p>
 <p class="sum">€9.99 <small>${t("once")}</small></p><ul class="of-list">${listHtml("proList")}</ul>
 <button type="button" class="btn dark big wide" id="of-buy">${t("ofBuy")}</button><p class="fine">${t("ofFine")} <button type="button" class="link" data-terms>${t("terms")}</button></p>

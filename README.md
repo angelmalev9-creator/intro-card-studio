@@ -46,7 +46,7 @@ Premium се купува през Stripe Payment Link. След плащане�
 
 Сайтът праща на функцията `supabase/functions/cards` две неща: брой готови визитки (ден, дизайн, език) и, само при сложена отметка в редактора, името, имейла и телефона на човека. Махането на отметката ги изтрива. Записите стоят най-много 2 години.
 
-Таблото в `admin/` ги показва заедно с купувачите от Stripe през функцията `supabase/functions/admin`. **Входът се пази само от Vercel Authentication за „All Deployments“ в проекта `intro-admin`. Ако тя се изключи, `admin/api/users.js` го засича и спира да дава данни.** Функцията приема само подписания от Vercel токен на този проект в production, затова няма парола или ключ. При преименуване на проекта или екипа във Vercel смени имената в `supabase/functions/admin/index.ts`.
+Таблото в `admin/` ги показва заедно с купувачите от Stripe през функцията `supabase/functions/admin`. Адресът е https://intro-admin-angel-malevs-projects.vercel.app и се отваря само след вход във Vercel (Vercel Authentication). Късият адрес `intro-admin-nine.vercel.app` не е заключен и само препраща към него. Преди да даде данни, `admin/api/users.js` проверява, че адресът, от който го питат, наистина е заключен. Функцията приема само подписания от Vercel токен на този проект в production, затова няма парола или ключ. При преименуване на проекта или екипа във Vercel смени имената в `supabase/functions/admin/index.ts`.
 
 ## Локално
 

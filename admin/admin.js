@@ -87,14 +87,15 @@ async function drop(b) {
 }
 function paint() { paintTiles(); paintChart(); paintDesigns(); paintUsers(); }
 
-const WHY = { open: "Таблото още не е заключено, затова не показва данни. Във Vercel отвори проекта intro-admin, Settings, Deployment Protection, и избери All Deployments.", refused: "Сървърът не позна таблото и не даде данните.", "no key": "Липсва ключът от Stripe в Supabase (STRIPE_READ_KEY)." };
+const LOCKED = "intro-admin-angel-malevs-projects.vercel.app"; // the address that asks for a Vercel sign-in
+const WHY = { open: "Таблото не е заключено, затова не показва данни. Във Vercel отвори проекта intro-admin, Settings, Deployment Protection, и включи Vercel Authentication.", refused: "Сървърът не позна таблото и не даде данните.", "no key": "Липсва ключът от Stripe в Supabase (STRIPE_READ_KEY)." };
 async function load() {
   $("#reload").disabled = true; $("#when").textContent = "Зареждам…";
   let why = "";
   try {
     const res = await fetch("./api/users", { cache: "no-store" });
     if (!/json/.test(res.headers.get("content-type"))) why = "Входът ти изтече. Презареди страницата.";
-    else { const got = await res.json(); if (got.ok) data = got; else why = WHY[got.why] || "Stripe или Supabase не отговори. Опитай пак след малко."; }
+    else { const got = await res.json(); if (got.why === "open" && location.hostname !== LOCKED) return location.replace("https://" + LOCKED); if (got.ok) data = got; else why = WHY[got.why] || "Stripe или Supabase не отговори. Опитай пак след малко."; }
   } catch { why = "Няма връзка или входът ти изтече. Презареди страницата."; }
   if (!why && data.more) why = "Поръчките са много и тук са само най-новите 3000.";
   $("#say").textContent = why; $("#say").hidden = !why;

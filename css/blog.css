@@ -1,0 +1,39 @@
+/* The blog: used only on dist/blog/, together with style.css and card.css. */
+.post-head{background:var(--ground);color:var(--gk);padding:clamp(28px,4vw,64px) var(--gut) clamp(44px,5.5vw,88px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px 5vw;align-items:center;overflow:clip}
+.post-head.all{grid-template-columns:minmax(0,1fr)}
+.blog h1{font-size:clamp(46px,6vw,100px);line-height:.92}
+.blog .lead{font-size:clamp(19px,1.6vw,23px);line-height:1.42;max-width:34em;margin:22px 0 18px}
+.crumb{font-weight:700;margin-bottom:14px}.crumb a{text-underline-offset:4px;text-decoration-thickness:2px;display:inline-block;padding:8px 0}
+.post-card{transform:rotate(4deg);max-width:560px;width:100%;justify-self:center}.post-card .card,.in-card .card{box-shadow:-12px 15px 0 #14110f2b}
+
+.prose{max-width:760px;margin:0 auto;padding:clamp(40px,5vw,80px) 20px clamp(48px,6vw,96px);font-size:19px;line-height:1.6}
+.prose>*+*{margin-top:18px}
+.prose h2{font-size:clamp(36px,3.6vw,50px);line-height:.98;margin-top:56px;letter-spacing:-.005em}.prose>h2:first-child{margin-top:0}
+.prose h3{font-size:23px;margin-top:32px}.prose h2+*,.prose h3+*{margin-top:12px}
+.prose a:not(.btn){font-weight:650;text-decoration-thickness:2px;text-underline-offset:4px}
+.prose ul{padding-left:24px}.prose li+li{margin-top:10px}.prose ul li::marker{font-weight:800}
+.prose .steps{list-style:none;padding:0;counter-reset:s}.prose .steps li{counter-increment:s;position:relative;padding:14px 0 14px 60px;border-top:2px solid var(--rule);margin:0}
+.prose .steps li::before{content:counter(s);position:absolute;left:0;top:9px;font:850 44px/1 var(--big)}
+.table{overflow-x:auto}
+.prose table{width:100%;border-collapse:collapse;font-size:17px;line-height:1.4}
+.prose th,.prose td{text-align:left;vertical-align:top;padding:13px 16px 13px 0;border-top:2px solid var(--rule)}
+.prose thead th{border-top:0;border-bottom:3px solid var(--k);font-weight:800;padding-top:0}.prose tbody tr:first-child>*{border-top:0}.prose tbody th{font-weight:750}
+.in-card{margin:36px 0 44px!important;padding:clamp(28px,6vw,52px) clamp(30px,18%,140px);background:var(--ground);border-radius:20px}
+.codes{display:grid;grid-template-columns:1fr 1fr;gap:20px}.codes.one{grid-template-columns:minmax(0,300px)}
+.codes figure{margin:0;background:#ececea;border-radius:20px;padding:20px}.codes img{display:block;width:100%;border-radius:10px}.codes figcaption{margin-top:14px;font-size:17px;line-height:1.35}.codes b{display:block}
+.note-line{font-size:16px;color:var(--dim)}
+
+.try{background:#ffd12e;padding:clamp(44px,6vw,88px) var(--gut);display:grid;justify-items:start;gap:18px}.try p{font-size:20px;max-width:34em;margin-bottom:10px}
+.more-posts>h2{margin-bottom:clamp(28px,3vw,48px);font-size:clamp(42px,5vw,76px)}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(36px,4vw,64px) clamp(18px,2.4vw,36px)}
+.post{text-decoration:none;display:block}.post-pic{display:block;border-radius:20px;padding:13% 15%;margin-bottom:18px;overflow:hidden}.post-pic .card{box-shadow:-7px 9px 0 #14110f26;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.post:hover .card{transform:rotate(-2.5deg) scale(1.03)}.post:hover :is(h2,h3){text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.posts :is(h2,h3){font:750 24px/1.2 var(--text);letter-spacing:-.01em}.post p{margin-top:8px;color:var(--dim)}
+.whole{white-space:nowrap}
+@media(min-width:901px){.every .post:first-child{grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr;gap:5vw;align-items:center}.every .post:first-child .post-pic{margin:0;padding:6% 16%}.every .post:first-child h2{text-wrap:wrap;font:850 clamp(44px,4.6vw,72px)/.95 var(--big)}.every .post:first-child p{font-size:20px;margin-top:16px}}
+@media(max-width:900px){
+ .blog .top .btn{margin-left:auto}
+ .post-head{grid-template-columns:minmax(0,1fr)}.post-card{max-width:420px;margin-top:6px;width:88%}
+ .posts{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){.posts{grid-template-columns:1fr}.prose{font-size:18px}.prose table{font-size:16px}.prose th,.prose td{padding-right:10px}.codes{gap:12px}.codes figure{padding:12px}}

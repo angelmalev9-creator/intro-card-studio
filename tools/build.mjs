@@ -3,6 +3,7 @@
 import { readFileSync, mkdirSync, writeFileSync, cpSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { buildBlog } from "./blog.mjs";
 
 process.chdir(fileURLToPath(new URL("..", import.meta.url)));
 const text = f => readFileSync(f, "utf8");
@@ -65,4 +66,5 @@ writeFileSync("dist/index.html", html);
 cpSync("fonts", "dist/fonts", { recursive: true });
 cpSync("wallet", "dist/wallet", { recursive: true });
 cpSync("favicon.svg", "dist/favicon.svg");
+buildBlog(run);
 console.log("dist/index.html", Math.round(html.length / 1024) + " KB");

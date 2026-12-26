@@ -2,7 +2,7 @@
 const TEXT = {
   bg: {
     title: "intro. Визитката, която никой не губи",
-    skip: "Към съдържанието", close: "Затвори", navHow: "Как работи", navTry: "Стар и нов начин", navStyles: "Дизайни", navPrice: "Цена", make: "Направи визитка", otherLang: "English",
+    skip: "Към съдържанието", close: "Затвори", navHow: "Как работи", navTry: "Стар и нов начин", navStyles: "Дизайни", navPrice: "Цена", navBlog: "Блог", make: "Направи визитка", otherLang: "English",
     h1: "Визитката,<br>която никой<br>не губи",
     lead: "Човекът срещу теб сканира и контактът ти влиза направо в телефона му. Не му трябва приложение, а на теб не ти трябва регистрация.",
     yourName: "Твоето име", yourRole: "С какво се занимаваш", phName: "Мария Илиева", phRole: "Фотограф", finish: "Довърши визитката",
@@ -61,7 +61,7 @@ const TEXT = {
   },
   en: {
     title: "intro. The business card nobody loses",
-    skip: "Skip to content", close: "Close", navHow: "How it works", navTry: "Old way, new way", navStyles: "Designs", navPrice: "Price", make: "Make my card", otherLang: "Български",
+    skip: "Skip to content", close: "Close", navHow: "How it works", navTry: "Old way, new way", navStyles: "Designs", navPrice: "Price", navBlog: "Blog (Bulgarian)", make: "Make my card", otherLang: "Български",
     h1: "The card<br>nobody<br>loses",
     lead: "The person in front of you scans, and your contact goes straight into their phone. They need no app, and you need no account.",
     yourName: "Your name", yourRole: "What you do", phName: "Maria Ilieva", phRole: "Photographer", finish: "Finish my card",
@@ -121,6 +121,8 @@ const TEXT = {
 };
 let lang = (() => {
   try { const saved = localStorage.getItem("intro-language"); if (TEXT[saved]) return saved; } catch {}
+  // Search engines browse in English. They keep the page as it is served, or Google would list the Bulgarian site in English.
+  if (/bot\b|crawler|spider/i.test(navigator.userAgent || "")) return "bg";
   return /^bg\b/i.test(navigator.language) ? "bg" : "en";
 })();
 const t = k => TEXT[lang][k];
